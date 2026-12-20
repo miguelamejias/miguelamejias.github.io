@@ -22,6 +22,6 @@
 
 ## Deployment & Tooling
 - **Runtime**: Node.js 24 (local), Node.js 22+ (GitHub Actions runner)
-- **Type Checking**: `astro check` + TypeScript (`astro/tsconfigs/strict`)
+- **Type Checking**: `astro sync && tsc --noEmit` + TypeScript (`astro/tsconfigs/strict`)
 - **Hosting & CI/CD**: GitHub Pages via `.github/workflows/deploy.yml` (`withastro/action@v3`, `actions/deploy-pages@v4`)
 - **External Integrations**: Optional `PUBLIC_WEB3FORMS_KEY` repository secret/variable for direct contact form delivery.
