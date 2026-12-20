@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
@@ -7,7 +7,7 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Fira+Code:wght@300;400;500&amp;family=Manrope:wght@300;400;500;700&amp;family=Space+Grotesk:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="components.js" defer></script>
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
@@ -102,26 +102,23 @@
         ESTABLISH_CONNECTION
     </a>
 </nav>
-<button class="px-6 py-2 bg-primary-container text-on-primary-container font-['Archivo_Black'] text-xs tracking-widest uppercase hover:shadow-[0_0_15px_#B0D500] transition-all duration-300">
-            ESTABLISH_CONNECTION
-        </button>
-</header>
 <main class="pt-32 pb-20 px-8 max-w-7xl mx-auto">
 <!-- Hero Section -->
 <section class="mb-20">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 border-l-4 border-primary-container pl-8">
 <div class="max-w-2xl">
 <span class="font-label text-tertiary text-xs tracking-[0.2em] mb-4 block">SYSTEM_LOG: PROJECT_PORTFOLIO_V2.0</span>
-<h1 class="font-headline text-5xl md:text-7xl leading-none uppercase tracking-tighter text-on-background mb-6">
+<h1 class="font-headline text-5xl md:text-7xl leading-none uppercase tracking-tighter text-on-background mb-6" data-i18n-en="Technical Architecture &amp; Systems" data-i18n-es="Arquitectura Técnica y Sistemas">
                         Technical Architecture &amp; Systems
                     </h1>
-<p class="font-body text-secondary text-lg leading-relaxed max-w-xl">
+<p class="font-body text-secondary text-lg leading-relaxed max-w-xl" data-i18n-en="A synthesis of hardware precision and algorithmic intelligence. Documenting the infrastructure of automated systems, renewable energy monitoring, and additive manufacturing." data-i18n-es="Una síntesis de precisión en hardware e inteligencia algorítmica. Documentando la infraestructura de sistemas automatizados, monitoreo de energía renovable y manufactura aditiva.">
                         A synthesis of hardware precision and algorithmic intelligence. Documenting the infrastructure of automated systems, renewable energy monitoring, and additive manufacturing.
                     </p>
 </div>
 <div class="hidden lg:block text-right">
 <div class="font-label text-[10px] text-outline uppercase tracking-widest leading-loose">
-                        COORDINATES: 19.4326° N, 99.1332° W<br/>
+                        COORDINATES: 4.1420° N, 73.6266° W<br/>
+                        LOC: VILLAVICENCIO, COLOMBIA<br/>
                         STATUS: DEPLOYED_PRODUCTION<br/>
                         ARCHITECT: M_A_MEJIA
                     </div>
@@ -130,11 +127,11 @@
 </section>
 <!-- Filters -->
 <nav class="flex flex-wrap gap-4 mb-16 border-b border-outline-variant/10 pb-8">
-<button class="px-5 py-2 bg-surface-container-high border-b-2 border-tertiary text-tertiary font-label text-xs uppercase tracking-widest">All_Systems</button>
-<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all">Hardware</button>
-<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all">Software</button>
-<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all">IA</button>
-<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all">Sustainability</button>
+<button class="px-5 py-2 bg-surface-container-high border-b-2 border-tertiary text-tertiary font-label text-xs uppercase tracking-widest" data-i18n-en="All_Systems" data-i18n-es="Todos_Sistemas">All_Systems</button>
+<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all" data-i18n-en="Hardware" data-i18n-es="Hardware">Hardware</button>
+<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all" data-i18n-en="Software" data-i18n-es="Software">Software</button>
+<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all" data-i18n-en="AI" data-i18n-es="IA">AI</button>
+<button class="px-5 py-2 hover:bg-surface-container-low text-on-surface-variant font-label text-xs uppercase tracking-widest transition-all" data-i18n-en="Sustainability" data-i18n-es="Sostenibilidad">Sustainability</button>
 </nav>
 <!-- Projects Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1px bg-outline-variant/10">
@@ -235,11 +232,11 @@
 <section class="mt-24 bg-surface-container-low p-12 relative overflow-hidden border-l-8 border-tertiary">
 <div class="relative z-10 md:flex items-center justify-between gap-12">
 <div class="max-w-xl">
-<h2 class="font-headline text-3xl uppercase tracking-tighter text-on-background mb-4">Request Technical Blueprint</h2>
-<p class="font-body text-secondary mb-8">Detailed documentation and architectural schematics are available for institutional review.</p>
+<h2 class="font-headline text-3xl uppercase tracking-tighter text-on-background mb-4" data-i18n-en="Request Technical Blueprint" data-i18n-es="Solicitar Blueprint Técnico">Request Technical Blueprint</h2>
+<p class="font-body text-secondary mb-8" data-i18n-en="Detailed documentation and architectural schematics are available for institutional review." data-i18n-es="Documentación detallada y esquemas arquitectónicos disponibles para revisión institucional.">Detailed documentation and architectural schematics are available for institutional review.</p>
 <div class="flex flex-col sm:flex-row gap-4">
-<button class="px-8 py-3 bg-primary-container text-on-primary-container font-headline text-xs tracking-widest uppercase hover:shadow-[0_0_20px_#B0D500] transition-all">Download_Specs</button>
-<button class="px-8 py-3 border border-outline text-on-background font-headline text-xs tracking-widest uppercase hover:bg-on-background hover:text-background transition-all">Direct_Terminal</button>
+<a href="cv.html" data-i18n-en="View_Full_CV" data-i18n-es="Ver_CV_Completo" class="inline-block text-center px-8 py-3 bg-primary-container text-on-primary-container font-headline text-xs tracking-widest uppercase hover:shadow-[0_0_20px_#B0D500] transition-all">View_Full_CV</a>
+<a href="contact.html" data-i18n-en="Direct_Terminal" data-i18n-es="Terminal_Directa" class="inline-block text-center px-8 py-3 border border-outline text-on-background font-headline text-xs tracking-widest uppercase hover:bg-on-background hover:text-background transition-all">Direct_Terminal</a>
 </div>
 </div>
 <div class="hidden md:block">

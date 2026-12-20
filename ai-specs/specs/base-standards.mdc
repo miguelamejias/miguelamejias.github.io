@@ -1,34 +1,25 @@
 ---
-description: This document contains all development rules and guidelines for this project, applicable to all AI agents (Claude, Cursor, Codex, Gemini, etc.).
+description: Core development rules and guidelines for Miguel Ángel Mejía's portfolio website (miguelamejias.github.io), applicable to all AI agents.
 alwaysApply: true
 ---
 
 ## 1. Core Principles
 
-- **Small tasks, one at a time**: Always work in baby steps, one at a time. Never go forward more than one step.
-- **Test-Driven Development**: Start with failing tests for any new functionality (TDD), according to the task details.
-- **Type Safety**: All code must be fully typed.
-- **Clear Naming**: Use clear, descriptive names for all variables and functions.
-- **Incremental Changes**: Prefer incremental, focused changes over large, complex modifications.
-- **Question Assumptions**: Always question assumptions and inferences.
-- **Pattern Detection**: Detect and highlight repeated code patterns.
+- **Small tasks, one at a time**: Always work in incremental, verifiable steps.
+- **Zero-Build Static Architecture**: This project uses pure HTML5, Tailwind CSS (via CDN), and Vanilla JavaScript (ES6+). Do not introduce Node.js build steps, bundlers, or frameworks (React, Astro, etc.) unless explicitly requested by the user.
+- **Single Source of Truth for Shared UI**: Navigation (`<nav>`) and Footer (`<footer>`) are managed centrally via `components.js`.
+- **Design System Adherence**: Every visual element must strictly follow **"The Master Blueprint"** design system (`BRAND_GUIDELINES.md` and `stitch-standards.mdc`).
+- **Clear Naming**: Use descriptive names in English for all HTML IDs, classes, JS functions, variables, and file names.
+- **Content Integrity**: Personal career data, certifications, and project history must always match `CV.md` and `BRAND_GUIDELINES.md`.
 
 ## 2. Language Standards
-- **English Only**: All technical artifacts must always use English, including:
-    - Code (variables, functions, classes, comments, error messages, log messages)
-    - Documentation (README, guides, API docs)
-    - Jira tickets (titles, descriptions, comments)
-    - Data schemas and database names
-    - Configuration files and scripts
-    - Git commit messages
-    - Test names and descriptions
+- **Technical Artifacts in English**: Code (variables, functions, comments, error messages), configuration files, git commit messages, and technical documentation in `ai-specs/` must use English.
 
-## 3. Specific standards
+## 3. Specific Standards
 
-For detailed standards and guidelines specific to different areas of the project, refer to:
+Refer to the following documents for detailed guidelines:
 
-- [Backend Standards](./backend-standards.mdc) - API development, database patterns, testing, security and backend best practices
-- [Frontend Standards](./frontend-standards.mdc) - React components, UI/UX guidelines, and frontend architecture
-- [Documentation Standards](./documentation-standards.mdc) - Technical documentation structure, formatting, and maintenance guidelines, including AI standards like this document
-- [Stitch Standards](./stitch-standards.mdc) - UI design generation with Stitch MCP: project reference, prompt engineering, design system tokens, and screen workflow
-
+- [Frontend Standards](./frontend-standards.mdc) — HTML5 structure, Tailwind CSS tokens ("The Master Blueprint"), `components.js` shared layout, and Client-Side Rendered (CSR) Markdown Blog architecture.
+- [Stitch Standards](./stitch-standards.mdc) — UI design generation and synchronization with Google Stitch (`project 7762919891715156633`).
+- [Documentation Standards](./documentation-standards.mdc) — Technical documentation structure, formatting, and maintenance guidelines.
+- [Development Guide](./development_guide.md) — Local preview server, blog publishing workflow, and GitHub Pages deployment.

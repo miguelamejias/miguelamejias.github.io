@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
@@ -7,7 +7,7 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Fira+Code:wght@300;400;500&amp;family=Space+Grotesk:wght@300;400;700&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="components.js" defer></script>
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
@@ -102,13 +102,13 @@
 <!-- Hero Header -->
 <header class="mb-24">
 <div class="flex items-center gap-4 mb-4">
-<span class="font-['Fira_Code'] text-tertiary text-xs tracking-widest uppercase">SERIAL_NO: INTEL_2024_08</span>
+<span class="font-['Fira_Code'] text-tertiary text-xs tracking-widest uppercase">SERIAL_NO: INTEL_2026_08 // 4.1420° N, 73.6266° W</span>
 <div class="h-[1px] flex-grow bg-outline-variant/20"></div>
 </div>
-<h1 class="font-['Archivo_Black'] text-6xl md:text-8xl uppercase tracking-tighter leading-none text-on-background mb-8">
+<h1 class="font-['Archivo_Black'] text-6xl md:text-8xl uppercase tracking-tighter leading-none text-on-background mb-8" data-i18n-html="true" data-i18n-en="Strategic Thinking &amp; &lt;span class=&quot;text-primary-container&quot;&gt;Technical Insights&lt;/span&gt;" data-i18n-es="Pensamiento Estratégico y &lt;span class=&quot;text-primary-container&quot;&gt;Criterio Técnico&lt;/span&gt;">
                 Strategic Thinking &amp; <span class="text-primary-container">Technical Insights</span>
 </h1>
-<p class="font-['Manrope'] text-xl md:text-2xl text-on-surface-variant max-w-3xl leading-relaxed">
+<p class="font-['Manrope'] text-xl md:text-2xl text-on-surface-variant max-w-3xl leading-relaxed" data-i18n-en="A technical manifesto on the intersection of engineering management, hardware evolution, and industrial strategy." data-i18n-es="Un manifiesto técnico en la intersección de la gerencia de ingeniería, la evolución del hardware y la estrategia industrial.">
                 A technical manifesto on the intersection of engineering management, hardware evolution, and industrial strategy.
             </p>
 </header>
@@ -125,14 +125,14 @@
     <!-- Newsletter / Social Section -->
 <section class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-outline-variant/20 bg-surface-container-low">
 <div class="p-12 md:p-20 border-b md:border-b-0 md:border-r border-outline-variant/20">
-<h2 class="font-['Archivo_Black'] text-4xl uppercase tracking-tighter mb-6">Join the Network</h2>
-<p class="font-['Manrope'] text-on-surface-variant mb-10">Monthly strategic insights, technical breakdowns, and architectural updates delivered directly to your terminal.</p>
+<h2 class="font-['Archivo_Black'] text-4xl uppercase tracking-tighter mb-6" data-i18n-en="Join the Network" data-i18n-es="Únete a la Red">Join the Network</h2>
+<p class="font-['Manrope'] text-on-surface-variant mb-10" data-i18n-en="Monthly strategic insights, technical breakdowns, and architectural updates delivered directly to your terminal." data-i18n-es="Análisis estratégicos mensuales, desgloses técnicos y actualizaciones de arquitectura directo a tu terminal.">Monthly strategic insights, technical breakdowns, and architectural updates delivered directly to your terminal.</p>
 <form class="space-y-6">
 <div class="relative">
 <label class="font-['Fira_Code'] text-[10px] uppercase text-tertiary-fixed-dim absolute -top-2 left-0">ENTRY_POINT</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 font-['Fira_Code'] text-sm focus:ring-0 focus:border-tertiary transition-colors placeholder:text-on-surface-variant/30" placeholder="EMAIL_ADDRESS" type="email"/>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 font-['Fira_Code'] text-sm focus:ring-0 focus:border-tertiary transition-colors placeholder:text-on-surface-variant/30" placeholder="EMAIL_ADDRESS" data-i18n-placeholder-en="EMAIL_ADDRESS" data-i18n-placeholder-es="CORREO_ELECTRÓNICO" type="email"/>
 </div>
-<button class="w-full bg-primary-container text-on-primary-container font-['Archivo_Black'] uppercase text-sm py-4 tracking-[0.2em] hover:bg-primary transition-colors" type="submit">
+<button class="w-full bg-primary-container text-on-primary-container font-['Archivo_Black'] uppercase text-sm py-4 tracking-[0.2em] hover:bg-primary transition-colors" type="submit" data-i18n-en="SUBSCRIBE_TO_FEED" data-i18n-es="SUSCRIBIRSE_AL_FEED">
                         SUBSCRIBE_TO_FEED
                     </button>
 </form>
@@ -141,10 +141,10 @@
 <div class="mb-8">
 <span class="material-symbols-outlined text-6xl text-primary-container">hub</span>
 </div>
-<h3 class="font-['Archivo_Black'] text-3xl uppercase tracking-tighter mb-6">Real-time Intel</h3>
-<p class="font-['Manrope'] text-on-surface-variant mb-10 max-w-sm">For day-to-day tactical updates and active industry discussions, find me on the primary node.</p>
+<h3 class="font-['Archivo_Black'] text-3xl uppercase tracking-tighter mb-6" data-i18n-en="Real-time Intel" data-i18n-es="Inteligencia en Tiempo Real">Real-time Intel</h3>
+<p class="font-['Manrope'] text-on-surface-variant mb-10 max-w-sm" data-i18n-en="For day-to-day tactical updates and active industry discussions, find me on the primary node." data-i18n-es="Para actualizaciones tácticas diarias y discusiones activas de la industria, encuéntrame en el nodo principal.">For day-to-day tactical updates and active industry discussions, find me on the primary node.</p>
 <a class="inline-flex items-center gap-3 font-['Archivo_Black'] text-sm tracking-widest px-8 py-4 border border-outline text-[#E5E2E1] hover:border-tertiary hover:text-tertiary transition-all" href="https://www.linkedin.com/in/migueamejias-mams/">
-                    FOLLOW_ON_LINKEDIN
+                    <span data-i18n-en="FOLLOW_ON_LINKEDIN" data-i18n-es="SEGUIR_EN_LINKEDIN">FOLLOW_ON_LINKEDIN</span>
                     <span class="material-symbols-outlined text-lg">arrow_outward</span>
 </a>
 </div>

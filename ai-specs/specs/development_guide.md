@@ -1,153 +1,53 @@
-# Development Guide
+# Development Guide — miguelamejias.github.io
 
-This guide provides step-by-step instructions for setting up the development environment and running tests for the LTI ATS system.
+This guide describes how to run, edit, and deploy Miguel Ángel Mejía's portfolio website locally and on GitHub Pages.
 
-## 🚀 Setup Instructions
+## 1. Architecture Overview
 
-### Prerequisites
+The project uses a **Zero-Build Static Architecture**:
+- Pure HTML5 pages in the root directory (`index.html`, `cv.html`, `projects.html`, `blog.html`, `post.html`, `contact.html`).
+- Tailwind CSS loaded via CDN with unified theme tokens ("The Master Blueprint").
+- Shared navigation and footer injected via `components.js`.
+- Client-Side Rendered (CSR) Markdown blog powered by `posts/index.json` and `post.html`.
 
-Ensure you have the following installed:
-- **Node.js** (v16 or higher)
-- **npm** (v8 or higher)
-- **Docker** and **Docker Compose**
-- **Git**
+## 2. Running Locally
 
-### 1. Clone the Repository
+Because `blog.html` and `post.html` use `fetch()` to load `posts/index.json` and `.md` files, you must serve the directory over HTTP rather than opening HTML files directly via `file://`.
 
+### Option A: Python HTTP Server (Recommended)
 ```bash
-git clone git@github.com:LIDR-academy/AI4Devs-LTI-extended.git
-cd AI4Devs-LTI-extended
+python -m http.server 8000
 ```
+Then open `http://localhost:8000` in your browser.
 
-### 2. Environment Configuration
-
-Create environment files for both backend and frontend:
-
-**Backend Environment** (`backend/.env`):
-```env
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=LTIdbUser
-DB_PASSWORD=D1ymf8wyQEGthFR1E9xhCq
-DB_NAME=LTIdb
-
-# Application Configuration
-PORT=3000
-NODE_ENV=development
-
-# Prisma Database URL
-DATABASE_URL="postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5432/LTIdb"
-```
-
-**Frontend Environment** (`frontend/.env`):
-```env
-REACT_APP_API_URL=http://localhost:3000
-```
-
-### 3. Database Setup (PostgreSQL with Docker)
-
-Start the PostgreSQL database using Docker Compose:
-
+### Option B: Node.js `npx serve`
 ```bash
-# Start PostgreSQL container
-docker-compose up -d
-
-# Verify the database is running
-docker-compose ps
+npx serve . -l 8000
 ```
 
-The PostgreSQL database will be available at:
-- **Host**: `localhost`
-- **Port**: `5432`
-- **Database**: `LTIdb`
-- **Username**: `LTIdbUser`
-- **Password**: `D1ymf8wyQEGthFR1E9xhCq`
+## 3. Adding a New Blog Post
 
-### 4. Backend Setup
+1. Create a new `.md` file inside `posts/` (e.g., `posts/my-new-article.md`).
+2. Add the required YAML Frontmatter at the top of the file:
+   ```markdown
+   ---
+   title: "Your Article Title"
+   description: "Executive summary of the article."
+   cover_image: "assets/images/blog/cover.jpg"
+   date: "2026-04-15"
+   category: "STRATEGY"
+   ref_id: "090"
+   featured: false
+   ---
+   ```
+3. Add the corresponding entry to `posts/index.json`.
 
+## 4. Deployment
+
+The repository is hosted on **GitHub Pages** from the `main` branch:
 ```bash
-# Navigate to backend directory
-cd backend
-
-# Install dependencies
-npm install
-
-# Generate Prisma client
-npm run prisma:generate
-
-# Run database migrations
-npx prisma migrate deploy
-
-# (Optional) Seed the database with sample data
-npx prisma db seed
-
-# Start the development server
-npm run dev
+git add .
+git commit -m "feat: description of changes"
+git push origin main
 ```
-
-The backend API will be available at `http://localhost:3000`
-
-### 5. Frontend Setup
-
-```bash
-# Navigate to frontend directory (from project root)
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start the development server
-npm start
-```
-
-The frontend application will be available at `http://localhost:3001`
-
-### 6. Cypress Testing Suite Setup
-
-```bash
-# From the frontend directory
-cd frontend
-
-# Install Cypress (if not already installed)
-npm install
-
-# Open Cypress Test Runner (Interactive)
-npm run cypress:open
-
-# Or run tests headlessly
-npm run cypress:run
-```
-
-## 🧪 Testing
-
-### Backend Testing
-
-```bash
-cd backend
-
-# Run all tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with coverage
-npm run test:coverage
-```
-
-### Frontend Testing
-
-```bash
-cd frontend
-
-# Run unit tests
-npm test
-
-# Run E2E tests with Cypress
-npm run cypress:run
-
-# Open Cypress Test Runner
-npm run cypress:open
-```
-
+Changes go live automatically at `https://miguelamejias.github.io`.
