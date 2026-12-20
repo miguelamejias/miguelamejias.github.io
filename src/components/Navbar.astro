@@ -1,0 +1,145 @@
+---
+import { NAV_ITEMS, localePath, type Locale } from '../data/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  activeKey: 'home' | 'cv' | 'projects' | 'blog' | 'contact';
+  alternateUrl: string;
+}
+
+const { lang, activeKey, alternateUrl } = Astro.props;
+const ctaLabel = lang === 'es' ? 'CONECTAR_AHORA' : 'ESTABLISH_CONNECTION';
+const homeHref = localePath(lang, '/');
+const contactHref = localePath(lang, '/contact');
+---
+
+<nav
+  id="site-nav"
+  class="fixed top-0 left-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-primary-container/15"
+  role="navigation"
+  aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}
+>
+  <div class="flex justify-between items-center px-6 md:px-8 py-4 max-w-[1440px] mx-auto">
+    <a
+      href={homeHref}
+      class="font-headline text-xl md:text-2xl tracking-tighter text-on-surface hover:text-primary-container link-ui"
+    >
+      STRATEGY_ARCHITECT
+    </a>
+
+    <div class="hidden md:flex gap-8 items-center">
+      {NAV_ITEMS.map((item) => {
+        const isActive = item.key === activeKey;
+        return (
+          <a
+            href={localePath(lang, item.href)}
+            class={
+              isActive
+                ? 'font-headline tracking-tighter uppercase text-sm text-primary-container border-b-2 border-primary-container pb-1'
+                : 'font-headline tracking-tighter uppercase text-sm text-on-surface hover:text-tertiary link-ui'
+            }
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label[lang]}
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={alternateUrl}
+        class="btn-tactile border border-outline-variant/60 bg-surface-container-low px-3 py-1.5 font-label text-xs tracking-widest uppercase hover:border-tertiary"
+        aria-label={lang === 'en' ? 'Cambiar a español' : 'Switch to English'}
+        title={lang === 'en' ? 'Cambiar a español' : 'Switch to English'}
+      >
+        <span class={lang === 'en' ? 'text-tertiary' : 'text-on-surface/55'}>EN</span>
+        <span class="text-outline/40"> / </span>
+        <span class={lang === 'es' ? 'text-tertiary' : 'text-on-surface/55'}>ES</span>
+      </a>
+
+      <a
+        href={contactHref}
+        class="btn-tactile btn-glow-copper hidden sm:inline-block bg-primary-container text-on-primary-container px-5 py-2 font-headline text-xs tracking-widest uppercase"
+      >
+        {ctaLabel}
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="btn-tactile md:hidden flex items-center justify-center p-2 border border-outline-variant/50 text-on-surface hover:text-tertiary hover:border-tertiary"
+        aria-label={lang === 'es' ? 'Abrir menú de navegación' : 'Toggle navigation menu'}
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+      >
+        <span id="mobile-icon-open"><Icon name="menu" class="w-5 h-5" /></span>
+        <span id="mobile-icon-close" class="hidden"><Icon name="close" class="w-5 h-5" /></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu-drawer"
+    class="drawer-panel hidden md:hidden bg-surface-container-low border-t border-outline-variant/40 px-6 py-6 space-y-4"
+  >
+    <div class="font-label text-[10px] text-tertiary tracking-widest uppercase">
+      // SYSTEM_NAVIGATION_MATRIX
+    </div>
+    <div class="flex flex-col">
+      {NAV_ITEMS.map((item, idx) => {
+        const isActive = item.key === activeKey;
+        const code = `0${idx + 1}`;
+        return (
+          <a
+            href={localePath(lang, item.href)}
+            class={`flex items-center justify-between py-3 border-b border-outline-variant/25 font-headline tracking-tighter uppercase text-lg link-ui ${
+              isActive ? 'text-primary-container' : 'text-on-surface hover:text-tertiary'
+            }`}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span>{item.label[lang]}</span>
+            <span class={`font-label text-xs ${isActive ? 'text-tertiary' : 'text-outline/50'}`}>
+              {isActive ? `// ACTIVE_${code}` : `NODE_${code}`}
+            </span>
+          </a>
+        );
+      })}
+    </div>
+    <a
+      href={contactHref}
+      class="btn-tactile btn-glow-copper block w-full text-center bg-primary-container text-on-primary-container py-4 font-headline text-xs tracking-widest uppercase"
+    >
+      {ctaLabel}
+    </a>
+  </div>
+</nav>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const openIcon = document.getElementById('mobile-icon-open');
+    const closeIcon = document.getElementById('mobile-icon-close');
+    if (!toggle || !drawer || !openIcon || !closeIcon) return;
+
+    function setOpen(next) {
+      drawer.classList.toggle('hidden', !next);
+      openIcon.classList.toggle('hidden', next);
+      closeIcon.classList.toggle('hidden', !next);
+      toggle.setAttribute('aria-expanded', String(next));
+    }
+
+    toggle.addEventListener('click', () => {
+      setOpen(drawer.classList.contains('hidden'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

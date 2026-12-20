@@ -1,0 +1,317 @@
+---
+import type { BlueprintVariant, Locale } from '../data/i18n';
+
+interface Props {
+  variant: BlueprintVariant;
+  lang?: Locale;
+  class?: string;
+}
+
+const { variant, lang = 'en', class: className = 'w-full h-full' } = Astro.props;
+---
+
+{variant === 'hero-system' && (
+  <svg
+    viewBox="0 0 420 420"
+    class={className}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label={lang === 'es' ? 'Esquema arquitectónico: Intención de Negocio a Ejecución Hardware e IA' : 'Architectural schematic: Business Intent to Hardware and AI Execution'}
+  >
+    <defs>
+      <pattern id="bp-hero-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M28 0H0V28" stroke="#58423a" stroke-opacity="0.28" stroke-width="0.7" />
+      </pattern>
+    </defs>
+    <rect width="420" height="420" fill="#0e0e0e" />
+    <rect width="420" height="420" fill="url(#bp-hero-grid)" />
+
+    <!-- Outer technical frame -->
+    <rect x="18" y="18" width="384" height="384" stroke="#58423a" stroke-opacity="0.6" stroke-width="1" />
+    <path d="M18 36V18H36M384 18H402V36M402 384V402H384M36 402H18V384" stroke="#b0d500" stroke-width="1.5" />
+
+    <!-- Coordinate header -->
+    <text x="32" y="42" fill="#b0d500" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.8">
+      SYS_ARCH // 4.1420° N, 73.6266° W
+    </text>
+    <text x="388" y="42" text-anchor="end" fill="#a78a81" font-family="Fira Code, monospace" font-size="9">
+      REV_2.0
+    </text>
+
+    <!-- Monogram / Portrait Slot Frame -->
+    <rect x="115" y="64" width="190" height="104" fill="#1c1b1b" stroke="#58423a" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="210" y="114" text-anchor="middle" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="32" letter-spacing="3">
+      M.A.M
+    </text>
+    <text x="210" y="138" text-anchor="middle" fill="#b0d500" font-family="Fira Code, monospace" font-size="8.5" letter-spacing="1.5">
+      {lang === 'es' ? 'ARQUITECTO_DE_ESTRATEGIA' : 'STRATEGY_ARCHITECT'}
+    </text>
+    <text x="210" y="156" text-anchor="middle" fill="#a78a81" font-family="Fira Code, monospace" font-size="7.5" letter-spacing="1">
+      {lang === 'es' ? '[ESPACIO_RETRATO_C_SUITE]' : '[C_SUITE_PORTRAIT_SLOT]'}
+    </text>
+
+    <!-- Flow connector down -->
+    <path d="M210 168V194" stroke="#b0d500" stroke-width="1.5" />
+    <polygon points="205,192 215,192 210,200" fill="#b0d500" />
+
+    <!-- Layer 01: Business Intent -->
+    <rect x="44" y="206" width="140" height="58" fill="#1c1b1b" stroke="#ccc5be" stroke-opacity="0.5" stroke-width="1" />
+    <text x="56" y="226" fill="#a78a81" font-family="Fira Code, monospace" font-size="8">NODE_01</text>
+    <text x="56" y="244" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">
+      {lang === 'es' ? 'NEGOCIO / EBITDA' : 'BUSINESS / EBITDA'}
+    </text>
+
+    <!-- Layer 02: Execution -->
+    <rect x="236" y="206" width="140" height="58" fill="#1c1b1b" stroke="#ccc5be" stroke-opacity="0.5" stroke-width="1" />
+    <text x="248" y="226" fill="#a78a81" font-family="Fira Code, monospace" font-size="8">NODE_02</text>
+    <text x="248" y="244" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">
+      {lang === 'es' ? 'HARDWARE + IA' : 'HARDWARE + AI'}
+    </text>
+
+    <!-- Bidirectional link into Translator Core -->
+    <path d="M114 264V296H150" stroke="#b7410e" stroke-width="1.5" />
+    <path d="M306 264V296H270" stroke="#b7410e" stroke-width="1.5" />
+    <path d="M184 235H236" stroke="#58423a" stroke-dasharray="3 3" stroke-width="1" />
+
+    <!-- Translator Core -->
+    <rect x="130" y="282" width="160" height="62" fill="#b7410e" />
+    <text x="210" y="306" text-anchor="middle" fill="#ffe2d9" font-family="Fira Code, monospace" font-size="8" letter-spacing="1.4">
+      {lang === 'es' ? 'NÚCLEO_TRADUCTOR' : 'TRANSLATOR_CORE'}
+    </text>
+    <text x="210" y="328" text-anchor="middle" fill="#131313" font-family="Archivo Black, sans-serif" font-size="12" letter-spacing="0.6">
+      {lang === 'es' ? 'DECISIÓN CLARA' : 'CLEAR DECISIONS'}
+    </text>
+
+    <!-- Footer telemetry -->
+    <line x1="32" y1="368" x2="388" y2="368" stroke="#58423a" stroke-opacity="0.5" stroke-width="1" />
+    <text x="32" y="387" fill="#a78a81" font-family="Fira Code, monospace" font-size="8.5">
+      ISO_29110 // ITIL // SCRUM
+    </text>
+    <text x="388" y="387" text-anchor="end" fill="#b0d500" font-family="Fira Code, monospace" font-size="8.5">
+      REF_ID: CORE_001
+    </text>
+  </svg>
+)}
+
+{variant === 'gap-diagram' && (
+  <svg
+    viewBox="0 0 520 300"
+    class={className}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label={lang === 'es' ? 'Comparación entre desalineación y traducción estratégica' : 'Comparison between misalignment and strategic translation'}
+  >
+    <rect width="520" height="300" fill="#1c1b1b" />
+    <rect x="0.5" y="0.5" width="519" height="299" stroke="#58423a" stroke-opacity="0.5" />
+
+    <!-- Header -->
+    <text x="24" y="32" fill="#b0d500" font-family="Fira Code, monospace" font-size="10" letter-spacing="1.6">
+      {lang === 'es' ? 'MODELO_OPERATIVO // DIAGNÓSTICO' : 'OPERATING_MODEL // DIAGNOSIS'}
+    </text>
+
+    <!-- Top Track: Misaligned -->
+    <text x="24" y="66" fill="#ffb59c" font-family="Fira Code, monospace" font-size="9">
+      {lang === 'es' ? 'A // SIN ALINEACIÓN (FUGA DE CAPITAL)' : 'A // UNALIGNED (CAPITAL LEAKAGE)'}
+    </text>
+    <rect x="24" y="78" width="142" height="54" fill="#2a2a2a" stroke="#58423a" />
+    <text x="95" y="109" text-anchor="middle" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">
+      {lang === 'es' ? 'DIRECCIÓN' : 'LEADERSHIP'}
+    </text>
+
+    <!-- Broken gap -->
+    <path d="M174 105H204M316 105H346" stroke="#b7410e" stroke-width="2" />
+    <path d="M220 84L300 126M300 84L220 126" stroke="#b7410e" stroke-width="1.5" stroke-opacity="0.8" />
+    <text x="260" y="146" text-anchor="middle" fill="#ffb4ab" font-family="Fira Code, monospace" font-size="8.5">
+      {lang === 'es' ? 'BRECHA: RETRABAJO / SOBRECOSTO' : 'GAP: REWORK / COST DRIFT'}
+    </text>
+
+    <rect x="354" y="78" width="142" height="54" fill="#2a2a2a" stroke="#58423a" />
+    <text x="425" y="109" text-anchor="middle" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">
+      {lang === 'es' ? 'INGENIERÍA' : 'ENGINEERING'}
+    </text>
+
+    <line x1="24" y1="168" x2="496" y2="168" stroke="#58423a" stroke-opacity="0.45" stroke-dasharray="4 4" />
+
+    <!-- Bottom Track: Aligned -->
+    <text x="24" y="198" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">
+      {lang === 'es' ? 'B // CON TRADUCCIÓN ESTRATÉGICA' : 'B // WITH STRATEGIC TRANSLATION'}
+    </text>
+    <rect x="24" y="210" width="132" height="54" fill="#2a2a2a" stroke="#b0d500" stroke-opacity="0.5" />
+    <text x="90" y="241" text-anchor="middle" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">
+      {lang === 'es' ? 'OBJETIVO' : 'OUTCOME'}
+    </text>
+
+    <path d="M156 237H190" stroke="#b0d500" stroke-width="1.8" />
+    <rect x="190" y="206" width="140" height="62" fill="#b7410e" />
+    <text x="260" y="232" text-anchor="middle" fill="#ffe2d9" font-family="Fira Code, monospace" font-size="8">
+      {lang === 'es' ? 'ALCANCE + RIESGO' : 'SCOPE + RISK'}
+    </text>
+    <text x="260" y="250" text-anchor="middle" fill="#131313" font-family="Archivo Black, sans-serif" font-size="10.5">
+      {lang === 'es' ? 'GOBERNANZA' : 'GOVERNANCE'}
+    </text>
+
+    <path d="M330 237H364" stroke="#b0d500" stroke-width="1.8" />
+    <rect x="364" y="210" width="132" height="54" fill="#2a2a2a" stroke="#b0d500" stroke-opacity="0.5" />
+    <text x="430" y="241" text-anchor="middle" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">
+      {lang === 'es' ? 'EJECUCIÓN' : 'EXECUTION'}
+    </text>
+  </svg>
+)}
+
+{variant === 'pv-iot' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#131313" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.22" />
+    <!-- Solar Grid Iconography -->
+    <polygon points="48,176 128,118 208,118 148,176" stroke="#b0d500" stroke-width="1.5" fill="#1c1b1b" />
+    <path d="M88,147H178M104,118L76,176M156,118L116,176" stroke="#b0d500" stroke-opacity="0.45" stroke-width="1" />
+    <!-- Telemetry bus -->
+    <path d="M180 147H248V98H298" stroke="#b7410e" stroke-width="1.8" />
+    <path d="M248 147V192H298" stroke="#b7410e" stroke-width="1.8" />
+    <!-- Nodes -->
+    <rect x="298" y="72" width="136" height="52" fill="#1c1b1b" stroke="#b0d500" stroke-opacity="0.7" />
+    <text x="312" y="94" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">SMART_METER_NODE</text>
+    <text x="312" y="112" fill="#e5e2e1" font-family="Fira Code, monospace" font-size="11">800+ // ARAUCA</text>
+    <rect x="298" y="166" width="136" height="52" fill="#1c1b1b" stroke="#b7410e" />
+    <text x="312" y="188" fill="#ffb59c" font-family="Fira Code, monospace" font-size="9">PCB_BATCH_QA</text>
+    <text x="312" y="206" fill="#e5e2e1" font-family="Fira Code, monospace" font-size="11">3,500+ // 96% OK</text>
+    <text x="24" y="34" fill="#a78a81" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">SCHEM_01 // PHOTOVOLTAIC_IOT</text>
+    <text x="24" y="246" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">MTTR: -60% // PYTHON + C++</text>
+  </svg>
+)}
+
+{variant === 'iso-sim' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#131313" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.22" />
+    <text x="24" y="34" fill="#a78a81" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">SCHEM_02 // ISO_IEC_29110</text>
+    <!-- Traceability matrix -->
+    <rect x="44" y="68" width="112" height="128" fill="#1c1b1b" stroke="#ccc5be" stroke-opacity="0.45" />
+    <text x="60" y="96" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">REQUIREMENTS</text>
+    <path d="M60 114H140M60 132H128M60 150H136M60 168H116" stroke="#58423a" stroke-width="2" />
+    <path d="M156 132H188" stroke="#b7410e" stroke-width="1.8" />
+    <rect x="188" y="88" width="108" height="88" fill="#b7410e" />
+    <text x="242" y="126" text-anchor="middle" fill="#ffe2d9" font-family="Fira Code, monospace" font-size="8.5">SPRINT_GATE</text>
+    <text x="242" y="146" text-anchor="middle" fill="#131313" font-family="Archivo Black, sans-serif" font-size="13">0 FINDINGS</text>
+    <path d="M296 132H328" stroke="#b0d500" stroke-width="1.8" />
+    <rect x="328" y="68" width="108" height="128" fill="#1c1b1b" stroke="#b0d500" stroke-opacity="0.7" />
+    <text x="344" y="96" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">SIMULATION</text>
+    <text x="344" y="126" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="20">-40%</text>
+    <text x="344" y="144" fill="#ccc5be" font-family="Fira Code, monospace" font-size="8">DEFECT_RATE</text>
+    <text x="344" y="172" fill="#e5e2e1" font-family="Fira Code, monospace" font-size="9">+15% VELOCITY</text>
+    <text x="24" y="246" fill="#ffb59c" font-family="Fira Code, monospace" font-size="9">GOV // ARMY · SAAB · COLOMBIA</text>
+  </svg>
+)}
+
+{variant === 'industrial-iot' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#131313" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.22" />
+    <text x="24" y="34" fill="#a78a81" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">SCHEM_03 // IOT_AI_DELIVERY</text>
+    <!-- Concentric rectangular architecture -->
+    <rect x="64" y="64" width="352" height="148" stroke="#58423a" stroke-dasharray="4 4" />
+    <rect x="108" y="84" width="264" height="108" fill="#1c1b1b" stroke="#b7410e" />
+    <rect x="176" y="108" width="128" height="60" fill="#2a2a2a" stroke="#b0d500" />
+    <text x="240" y="135" text-anchor="middle" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">AI + DATA CORE</text>
+    <text x="240" y="153" text-anchor="middle" fill="#e5e2e1" font-family="Archivo Black, sans-serif" font-size="11">SCOPE LOCKED</text>
+    <!-- Corner edge nodes -->
+    <rect x="44" y="54" width="34" height="20" fill="#b0d500" />
+    <rect x="402" y="54" width="34" height="20" fill="#b0d500" />
+    <rect x="44" y="202" width="34" height="20" fill="#b7410e" />
+    <rect x="402" y="202" width="34" height="20" fill="#b7410e" />
+    <text x="24" y="246" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">SCOPE_DRIFT: -40% // COST: -32%</text>
+  </svg>
+)}
+
+{variant === 'additive-3d' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#131313" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.22" />
+    <text x="24" y="34" fill="#a78a81" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">SCHEM_04 // ADDITIVE_R&amp;D</text>
+    <!-- Layered isometric cube -->
+    <polygon points="150,92 220,58 290,92 220,126" fill="#1c1b1b" stroke="#b0d500" stroke-width="1.5" />
+    <polygon points="150,122 220,156 290,122 290,140 220,174 150,140" fill="#1c1b1b" stroke="#b7410e" stroke-width="1.2" />
+    <polygon points="150,156 220,190 290,156 290,174 220,208 150,174" fill="#1c1b1b" stroke="#58423a" stroke-width="1.2" />
+    <path d="M150 92V122M290 92V122M220 126V156" stroke="#b0d500" stroke-opacity="0.5" />
+    <!-- Callout -->
+    <path d="M294 92H346" stroke="#b0d500" stroke-width="1" />
+    <text x="354" y="96" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">PLA_PROTO</text>
+    <path d="M294 140H346" stroke="#b7410e" stroke-width="1" />
+    <text x="354" y="144" fill="#ffb59c" font-family="Fira Code, monospace" font-size="9">-50% COST</text>
+    <text x="24" y="246" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">MINCIENCIAS // 12 PROJECTS</text>
+  </svg>
+)}
+
+{variant === 'edge-ai' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#0e0e0e" />
+    <path d="M0 45H480M0 90H480M0 135H480M0 180H480M0 225H480M80 0V270M160 0V270M240 0V270M320 0V270M400 0V270" stroke="#58423a" stroke-opacity="0.2" />
+    <text x="24" y="30" fill="#b0d500" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">LATENCY_BUDGET // EDGE_VS_CLOUD</text>
+    <!-- Bar comparison -->
+    <text x="24" y="92" fill="#a78a81" font-family="Fira Code, monospace" font-size="10">CLOUD_ROUNDTRIP</text>
+    <rect x="24" y="102" width="380" height="26" fill="#2a2a2a" />
+    <rect x="24" y="102" width="340" height="26" fill="#b7410e" />
+    <text x="374" y="120" fill="#ffe2d9" font-family="Fira Code, monospace" font-size="10">200ms</text>
+
+    <text x="24" y="168" fill="#b0d500" font-family="Fira Code, monospace" font-size="10">LOCAL_EDGE_NODE</text>
+    <rect x="24" y="178" width="380" height="26" fill="#2a2a2a" />
+    <rect x="24" y="178" width="22" height="26" fill="#b0d500" />
+    <text x="58" y="196" fill="#b0d500" font-family="Fira Code, monospace" font-size="10">5ms</text>
+
+    <text x="24" y="244" fill="#ccc5be" font-family="Fira Code, monospace" font-size="8.5">D = ∫ C · e^(k·τ) dτ</text>
+  </svg>
+)}
+
+{variant === 'misalignment' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#0e0e0e" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.2" />
+    <text x="24" y="32" fill="#ffb59c" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">VECTOR_DRIFT // DEFINITION_GAP</text>
+    <line x1="60" y1="205" x2="410" y2="68" stroke="#b0d500" stroke-width="2" />
+    <line x1="60" y1="205" x2="410" y2="178" stroke="#b7410e" stroke-width="2" stroke-dasharray="6 4" />
+    <circle cx="60" cy="205" r="5" fill="#e5e2e1" />
+    <text x="315" y="70" fill="#b0d500" font-family="Fira Code, monospace" font-size="9">BUSINESS_GOAL</text>
+    <text x="292" y="200" fill="#ffb59c" font-family="Fira Code, monospace" font-size="9">ACTUAL_BUILD</text>
+    <path d="M405 72L405 174" stroke="#ffb4ab" stroke-width="1.2" />
+    <text x="415" y="128" fill="#ffb4ab" font-family="Fira Code, monospace" font-size="9">Δ COST</text>
+  </svg>
+)}
+
+{variant === 'scaling' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#0e0e0e" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.2" />
+    <text x="24" y="32" fill="#b0d500" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">GOODHART_CURVE // LOCAL_MAXIMA</text>
+    <path d="M40 205C90 205 110 112 165 112C220 112 240 168 290 168C340 168 370 68 430 68" stroke="#e5e2e1" stroke-width="2" />
+    <circle cx="165" cy="112" r="6" fill="#b7410e" />
+    <text x="122" y="96" fill="#ffb59c" font-family="Fira Code, monospace" font-size="8.5">LOCAL_KPI</text>
+    <circle cx="430" cy="68" r="6" fill="#b0d500" />
+    <text x="345" y="56" fill="#b0d500" font-family="Fira Code, monospace" font-size="8.5">GLOBAL_OUTCOME</text>
+    <line x1="40" y1="224" x2="440" y2="224" stroke="#58423a" stroke-width="1" />
+  </svg>
+)}
+
+{variant === 'architecture' && (
+  <svg viewBox="0 0 480 270" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="270" fill="#0e0e0e" />
+    <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="#58423a" stroke-opacity="0.22" />
+    <rect x="64" y="88" width="104" height="94" fill="#1c1b1b" stroke="#b7410e" stroke-width="1.5" />
+    <rect x="188" y="68" width="104" height="134" fill="#1c1b1b" stroke="#b0d500" stroke-width="1.5" />
+    <rect x="312" y="88" width="104" height="94" fill="#1c1b1b" stroke="#ccc5be" stroke-opacity="0.6" stroke-width="1.5" />
+    <path d="M168 135H188M292 135H312" stroke="#b0d500" stroke-width="1.5" />
+    <text x="24" y="32" fill="#a78a81" font-family="Fira Code, monospace" font-size="9" letter-spacing="1.4">SYSTEM_BLUEPRINT // ARCHIVE</text>
+  </svg>
+)}
+
+{variant === 'villavicencio-grid' && (
+  <svg viewBox="0 0 420 140" class={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 28H420M0 56H420M0 84H420M0 112H420M60 0V140M120 0V140M180 0V140M240 0V140M300 0V140M360 0V140" stroke="#58423a" stroke-opacity="0.35" />
+    <circle cx="290" cy="70" r="28" stroke="#b0d500" stroke-opacity="0.35" stroke-width="1" />
+    <circle cx="290" cy="70" r="14" stroke="#b0d500" stroke-opacity="0.65" stroke-width="1" />
+    <rect x="286" y="66" width="8" height="8" fill="#b7410e" />
+    <line x1="0" y1="70" x2="420" y2="70" stroke="#b0d500" stroke-opacity="0.2" stroke-dasharray="4 4" />
+    <line x1="290" y1="0" x2="290" y2="140" stroke="#b0d500" stroke-opacity="0.2" stroke-dasharray="4 4" />
+  </svg>
+)}

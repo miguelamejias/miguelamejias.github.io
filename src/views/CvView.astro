@@ -1,0 +1,392 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CERTIFICATIONS,
+  CORE_CREDENTIALS,
+  CORE_SPECIALTIES,
+  EDUCATION,
+  ENGINEERING_SKILLS,
+  EXECUTIVE_METRICS,
+  EXPERIENCES,
+  STRATEGY_SKILLS,
+} from '../data/cv';
+import { COORDINATES, localePath, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const certFilters = [
+  { key: 'ALL', label: isEs ? 'TODAS' : 'ALL' },
+  { key: 'AI_DATA', label: isEs ? 'IA Y DATOS' : 'AI & DATA' },
+  { key: 'STRATEGY', label: isEs ? 'GERENCIA Y ESTRATEGIA' : 'MANAGEMENT & STRATEGY' },
+  { key: 'SECURITY', label: isEs ? 'CIBERSEGURIDAD Y TI' : 'CYBERSECURITY & IT' },
+  { key: 'PRODUCT', label: isEs ? 'PRODUCTO, UX Y GROWTH' : 'PRODUCT, UX & GROWTH' },
+];
+---
+
+<BaseLayout
+  title={
+    isEs
+      ? 'Curriculum Vitae — Certeza Técnica | Miguel Ángel Mejía'
+      : 'Curriculum Vitae — Technical Certainty | Miguel Ángel Mejía'
+  }
+  description={
+    isEs
+      ? 'Más de 9 años de experiencia en hardware, software, IA y dirección estratégica de proyectos. 11 roles y más de 65 certificaciones verificadas.'
+      : '9+ years bridging hardware engineering, software, AI, and executive project management. 11 roles and 65+ verified certifications.'
+  }
+  lang={lang}
+  activeKey="cv"
+  canonicalPath={localePath(lang, '/cv')}
+  alternateEnPath="/cv"
+  alternateEsPath="/es/cv"
+>
+  <div class="pt-12 pb-20 blueprint-grid min-h-screen">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <!-- Hero -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16 items-end">
+        <div class="md:col-span-8">
+          <p class="font-label text-tertiary text-xs mb-4 tracking-[0.25em] uppercase">
+            REF_ID: MAM_CV_2026 // {COORDINATES}
+          </p>
+          <h1 class="font-headline text-4xl sm:text-6xl md:text-7xl leading-none text-on-background uppercase tracking-tighter">
+            Curriculum Vitae <br />
+            <span class="text-primary-container">
+              {isEs ? 'Certeza Técnica' : 'Technical Certainty'}
+            </span>
+          </h1>
+        </div>
+        <div class="md:col-span-4 border-l border-outline-variant/30 pl-6 pb-2">
+          <p class="font-body text-secondary text-base lg:text-lg leading-relaxed italic">
+            {isEs
+              ? '"La ingeniería no trata solo de resolver problemas; trata de diseñar sistemas y decisiones que hagan imposible el fracaso."'
+              : '"Engineering is not just about solving problems; it is about designing systems and decisions that render failure impossible."'}
+          </p>
+        </div>
+      </div>
+
+      <!-- Executive Metrics -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+        {EXECUTIVE_METRICS.map((metric) => (
+          <div
+            class={`bg-surface-container-low p-6 border-t-2 ${
+              metric.accent === 'primary' ? 'border-primary-container' : 'border-tertiary'
+            }`}
+          >
+            <div class="font-label text-[10px] text-outline uppercase mb-1">{metric.tag}</div>
+            <div
+              class={`font-headline text-3xl sm:text-4xl ${
+                metric.accent === 'primary' ? 'text-tertiary' : 'text-on-background'
+              }`}
+            >
+              {metric.value}
+            </div>
+            <div class="font-label text-[11px] text-on-surface-variant mt-1">
+              {metric.label[lang]}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Executive Profile -->
+      <section class="mb-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <h2 class="font-headline text-2xl text-primary-container uppercase tracking-tight mb-4">
+              {isEs ? 'Perfil Ejecutivo' : 'Executive Profile'}
+            </h2>
+            <div class="w-12 h-1 bg-tertiary mb-6"></div>
+            <div class="font-label text-xs text-outline space-y-2">
+              <p>LOC: VILLAVICENCIO, COLOMBIA</p>
+              <p>
+                {isEs
+                  ? 'IDIOMAS: ES (NATIVO) // EN (B2 INTERMEDIO SUP)'
+                  : 'LANG: ES (NATIVE) // EN (B2 UPPER-INT)'}
+              </p>
+              <p>STATUS: ACTIVE_CONSULTANT</p>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <div class="bg-surface-container-low p-8 lg:p-10 border-l-4 border-primary-container">
+              <p class="font-body text-on-surface text-lg lg:text-xl leading-relaxed">
+                {isEs
+                  ? 'Arquitecto de Estrategia y Profesional de TI con más de 9 años de experiencia integral liderando la intersección entre ingeniería de hardware, desarrollo de software, inteligencia artificial y dirección estratégica de proyectos. Especialista en traducir complejidad técnica en decisiones de negocio rentables, optimizando presupuestos, cadenas de suministro y arquitecturas tecnológicas (IoT, sistemas fotovoltaicos, simulación y automatización con Python/C#/C++) bajo estándares internacionales (ISO/IEC 29110, ITIL, Scrum, Lean Six Sigma).'
+                  : 'Strategy Architect and IT Professional with over 9 years of comprehensive experience bridging hardware engineering, software development, artificial intelligence, and executive project management. Specialized in translating technical complexity into profitable business decisions, optimizing budgets, supply chains, and technological architectures (IoT, photovoltaic systems, simulation, and automation with Python/C#/C++) under international governance standards (ISO/IEC 29110, ITIL, Scrum, Lean Six Sigma).'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities Matrix -->
+      <section class="mb-20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-10">
+          <h2 class="font-headline text-3xl text-on-background uppercase tracking-tight">
+            {isEs ? 'Matriz de Capacidades' : 'Capabilities Matrix'}
+          </h2>
+          <span class="font-label text-xs text-outline tracking-widest uppercase">SYST_02 // SKILLS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest p-8 border border-outline-variant/20">
+            <h3 class="font-headline text-lg text-primary-container mb-8 uppercase">
+              {isEs ? 'INGENIERÍA E IA' : 'ENGINEERING & AI'}
+            </h3>
+            <div class="space-y-6">
+              {ENGINEERING_SKILLS.map((skill) => (
+                <div>
+                  <div class="flex justify-between font-label text-xs mb-2">
+                    <span>{skill.label}</span>
+                    <span class="text-tertiary">{skill.percent}%</span>
+                  </div>
+                  <div class="h-[2px] w-full bg-surface-container-highest">
+                    <div class="h-full bg-tertiary" style={`width: ${skill.percent}%`}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-8 border border-outline-variant/20">
+            <h3 class="font-headline text-lg text-primary-container mb-8 uppercase">
+              {isEs ? 'ESTRATEGIA Y GOBERNANZA' : 'STRATEGY & GOVERNANCE'}
+            </h3>
+            <div class="space-y-6">
+              {STRATEGY_SKILLS.map((skill) => (
+                <div>
+                  <div class="flex justify-between font-label text-xs mb-2">
+                    <span>{skill.label}</span>
+                    <span class="text-tertiary">{skill.percent}%</span>
+                  </div>
+                  <div class="h-[2px] w-full bg-surface-container-highest">
+                    <div class="h-full bg-tertiary" style={`width: ${skill.percent}%`}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-8 border border-outline-variant/20">
+            <h3 class="font-headline text-lg text-primary-container mb-8 uppercase">
+              {isEs ? 'ESPECIALIDADES CLAVE' : 'CORE SPECIALTIES'}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {CORE_SPECIALTIES.map((tag) => (
+                <span class="font-label text-[10px] px-3 py-1.5 bg-surface-container-high text-on-surface border border-outline-variant/25">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Timeline -->
+      <section class="mb-20">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-3">
+          <div>
+            <h2 class="font-headline text-3xl text-on-background uppercase tracking-tight">
+              {isEs
+                ? 'Trayectoria Profesional (2016 — Actualidad)'
+                : 'Professional Trajectory (2016 — Present)'}
+            </h2>
+            <p class="font-body text-sm text-secondary mt-1">
+              {isEs
+                ? '11 cargos estratégicos en ingeniería de hardware, dirección de producto de software y liderazgo técnico.'
+                : '11 strategic positions across hardware engineering, software product ownership, and technical leadership.'}
+            </p>
+          </div>
+          <span class="font-label text-xs text-tertiary tracking-widest uppercase">
+            SYST_03 // 11_DEPLOYMENTS
+          </span>
+        </div>
+
+        <div class="space-y-6">
+          {EXPERIENCES.map((exp) => (
+            <article class="card-ui bg-surface-container-low p-6 md:p-8 border-l-4 border-primary-container hover:bg-surface-container">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 border-b border-outline-variant/20 pb-4">
+                <div>
+                  <span class="font-label text-[10px] text-tertiary tracking-widest uppercase block mb-1">
+                    {exp.id} // {exp.period[lang]}
+                  </span>
+                  <h3 class="font-headline text-xl md:text-2xl text-on-background uppercase tracking-tight">
+                    {exp.role[lang]} <span class="text-primary-container">// {exp.company}</span>
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  {exp.tags.map((t) => (
+                    <span class="font-label text-[10px] px-2.5 py-1 bg-surface-container-high text-on-surface-variant border border-outline-variant/25 uppercase">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <ul class="space-y-3">
+                {exp.bullets[lang].map((bullet, idx) => (
+                  <li class="flex items-start gap-3">
+                    <span class="text-tertiary font-label mt-1 text-xs shrink-0">0{idx + 1}</span>
+                    <p class="font-body text-sm md:text-base text-secondary leading-relaxed">
+                      {bullet}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section>
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-3">
+          <div>
+            <h2 class="font-headline text-3xl text-on-background uppercase tracking-tight">
+              {isEs
+                ? 'Formación Académica y Credenciales Ejecutivas'
+                : 'Academic Foundation & Executive Credentials'}
+            </h2>
+            <p class="font-body text-sm text-secondary mt-1">
+              {isEs
+                ? 'Más de 65 certificaciones verificadas en Estrategia, Gestión de Proyectos, IA, Ciberseguridad e Ingeniería de Software.'
+                : 'Over 65 verified certifications across Strategy, Project Management, AI, Cybersecurity, and Software Engineering.'}
+            </p>
+          </div>
+          <span class="font-label text-xs text-tertiary tracking-widest uppercase">
+            SYST_04 // 65+_CREDENTIALS
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+          <div class="bg-surface-container-low p-8 border-l-4 border-primary-container">
+            <span class="font-label text-primary-container text-xs tracking-widest block mb-3">
+              ACADEMIC_CORE // ENGINEERING
+            </span>
+            <h3 class="font-headline text-xl mb-6 uppercase">
+              {isEs ? 'Educación Superior y Programas Insignia' : 'Higher Education & Flagship Programs'}
+            </h3>
+            <div class="space-y-5">
+              {EDUCATION.map((edu, idx) => (
+                <div class={idx < EDUCATION.length - 1 ? 'border-b border-outline-variant/20 pb-4' : ''}>
+                  <div class="flex justify-between items-baseline gap-4">
+                    <p class="font-headline text-on-background uppercase">{edu.title[lang]}</p>
+                    <span class="font-label text-xs text-tertiary shrink-0">{edu.period}</span>
+                  </div>
+                  <p class="font-body text-sm text-secondary mt-1">{edu.institution[lang]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-surface-container-high p-8 border-t-4 border-tertiary">
+            <span class="font-label text-tertiary text-xs tracking-widest block mb-3">
+              CERTIFICATION_LOG // INTERNATIONAL
+            </span>
+            <h3 class="font-headline text-xl mb-6 uppercase">
+              {isEs ? 'Gobernanza y Certificaciones Internacionales' : 'Core Governance & Industry Credentials'}
+            </h3>
+            <ul class="space-y-3">
+              {CORE_CREDENTIALS.map((cred, idx) => (
+                <li
+                  class={`flex justify-between items-center gap-4 ${
+                    idx < CORE_CREDENTIALS.length - 1 ? 'border-b border-outline-variant/25 pb-3' : ''
+                  }`}
+                >
+                  <div>
+                    <span class="font-body font-bold block text-sm">{cred.title[lang]}</span>
+                    <span class="font-label text-[10px] text-secondary">{cred.meta[lang]}</span>
+                  </div>
+                  <span class="font-label text-[10px] bg-tertiary/10 text-tertiary px-2 py-1 shrink-0">
+                    {cred.badge}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Filterable Specialized Credentials -->
+        <div class="bg-surface-container-lowest p-6 md:p-8 border border-outline-variant/25">
+          <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4 mb-8 border-b border-outline-variant/20 pb-6">
+            <div>
+              <span class="font-label text-xs text-primary-container uppercase tracking-widest block mb-1">
+                CREDENTIAL_ARCHIVE // VERIFIED_MATRIX
+              </span>
+              <h3 class="font-headline text-2xl uppercase">
+                {isEs ? 'Directorio de Certificaciones Especializadas' : 'Specialized Certifications Directory'}
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label={isEs ? 'Filtrar certificaciones' : 'Filter certifications'}>
+              {certFilters.map((f, idx) => (
+                <button
+                  type="button"
+                  data-cert-filter={f.key}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class={`btn-tactile cert-filter-btn px-3 py-1.5 font-label text-xs uppercase tracking-widest ${
+                    idx === 0
+                      ? 'bg-primary-container text-on-primary-container'
+                      : 'bg-surface-container-high text-on-surface-variant hover:text-tertiary'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CERTIFICATIONS.map((c) => (
+              <div
+                data-cert-cat={c.cat}
+                class="cert-card card-ui card-hover-accent bg-surface-container-low p-5 border border-outline-variant/20 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="font-label text-[10px] text-tertiary uppercase">{c.cat}</span>
+                    <span class="font-label text-[10px] text-outline">{c.year}</span>
+                  </div>
+                  <h4 class="font-body font-bold text-sm text-on-background leading-snug mb-3">
+                    {c.name}
+                  </h4>
+                </div>
+                <div class="font-label text-[10px] text-primary uppercase tracking-wider pt-2 border-t border-outline-variant/15">
+                  {c.org}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.cert-filter-btn');
+      const cards = document.querySelectorAll('.cert-card');
+      if (!buttons.length || !cards.length) return;
+
+      const activeClasses = ['bg-primary-container', 'text-on-primary-container'];
+      const idleClasses = ['bg-surface-container-high', 'text-on-surface-variant', 'hover:text-tertiary'];
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-cert-filter');
+          buttons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.classList.remove(...(isSelected ? idleClasses : activeClasses));
+            b.classList.add(...(isSelected ? activeClasses : idleClasses));
+          });
+          cards.forEach((card) => {
+            const show = filter === 'ALL' || card.getAttribute('data-cert-cat') === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

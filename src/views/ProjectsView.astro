@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlueprintVisuals from '../components/BlueprintVisuals.astro';
+import Icon from '../components/Icon.astro';
+import { PROJECTS, type ProjectCategory } from '../data/projects';
+import { COORDINATES, localePath, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const filters: { key: 'all' | ProjectCategory; label: string }[] = [
+  { key: 'all', label: isEs ? 'Todos_Sistemas' : 'All_Systems' },
+  { key: 'hardware', label: 'Hardware' },
+  { key: 'software', label: 'Software' },
+  { key: 'ai', label: isEs ? 'IA' : 'AI' },
+  { key: 'sustainability', label: isEs ? 'Sostenibilidad' : 'Sustainability' },
+];
+---
+
+<BaseLayout
+  title={
+    isEs
+      ? 'Arquitectura Técnica y Proyectos | Miguel Ángel Mejía'
+      : 'Technical Architecture & Systems | Miguel Ángel Mejía'
+  }
+  description={
+    isEs
+      ? 'Casos reales de despliegue en infraestructura fotovoltaica, medidores inteligentes, gobernanza ISO/IEC 29110, IoT industrial e IA.'
+      : 'Verified case studies across photovoltaic infrastructure, smart metering, ISO/IEC 29110 software governance, industrial IoT, and AI.'
+  }
+  lang={lang}
+  activeKey="projects"
+  canonicalPath={localePath(lang, '/projects')}
+  alternateEnPath="/projects"
+  alternateEsPath="/es/projects"
+>
+  <div class="pt-12 pb-20 px-6 md:px-8 max-w-7xl mx-auto">
+    <!-- Hero -->
+    <section class="mb-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 border-l-4 border-primary-container pl-6 md:pl-8">
+        <div class="max-w-2xl">
+          <span class="font-label text-tertiary text-xs tracking-[0.2em] mb-4 block uppercase">
+            SYSTEM_LOG: PROJECT_PORTFOLIO_V2.0
+          </span>
+          <h1 class="font-headline text-4xl sm:text-5xl md:text-7xl leading-none uppercase tracking-tighter text-on-background mb-6">
+            {isEs ? 'Arquitectura Técnica y Sistemas' : 'Technical Architecture & Systems'}
+          </h1>
+          <p class="font-body text-secondary text-base lg:text-lg leading-relaxed max-w-xl">
+            {isEs
+              ? 'Casos verificados donde precisión en hardware, gobernanza normativa e inteligencia algorítmica se tradujeron en resultados cuantificables.'
+              : 'Verified deployments where hardware precision, governance standards, and algorithmic intelligence delivered measurable business outcomes.'}
+          </p>
+        </div>
+        <div class="hidden lg:block text-right font-label text-[10px] text-outline uppercase tracking-widest leading-loose shrink-0">
+          COORDINATES: {COORDINATES}<br />
+          LOC: VILLAVICENCIO, COLOMBIA<br />
+          STATUS: DEPLOYED_PRODUCTION<br />
+          ARCHITECT: M_A_MEJIA
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <div
+      class="flex flex-wrap gap-3 mb-12 border-b border-outline-variant/25 pb-6"
+      role="group"
+      aria-label={isEs ? 'Filtrar proyectos por categoría' : 'Filter projects by category'}
+    >
+      {filters.map((f, idx) => (
+        <button
+          type="button"
+          data-project-filter={f.key}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`btn-tactile project-filter-btn px-5 py-2 font-label text-xs uppercase tracking-widest ${
+            idx === 0
+              ? 'bg-surface-container-high border-b-2 border-tertiary text-tertiary'
+              : 'text-on-surface-variant hover:bg-surface-container-low border-b-2 border-transparent'
+          }`}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {PROJECTS.map((project) => (
+        <article
+          data-project-categories={project.categories.join(',')}
+          class="project-card card-ui card-hover-accent bg-surface-container-lowest group flex flex-col h-full border border-outline-variant/25"
+        >
+          <div class="aspect-video overflow-hidden relative border-b border-outline-variant/20">
+            <div class="absolute top-3 right-3 z-10 font-label text-[10px] text-tertiary bg-background/90 border border-outline-variant/40 px-2 py-1">
+              {project.refId}
+            </div>
+            <BlueprintVisuals variant={project.schematic} lang={lang} class="w-full h-full" />
+          </div>
+
+          <div class="p-8 flex flex-col flex-grow">
+            <div class="flex justify-between items-center gap-4 mb-2">
+              <span class="font-label text-[10px] text-primary-container uppercase tracking-widest">
+                {project.domain[lang]}
+              </span>
+              <span class="font-label text-[10px] text-outline">{project.year}</span>
+            </div>
+            <h2 class="font-headline text-2xl uppercase tracking-tighter mb-4 text-on-background">
+              {project.title[lang]}
+            </h2>
+            <p class="font-body text-sm text-secondary mb-6 leading-relaxed">
+              {project.summary[lang]}
+            </p>
+
+            <ul class="space-y-1.5 mb-6 font-label text-[11px] text-on-surface">
+              {project.metrics[lang].map((m) => (
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 bg-tertiary shrink-0"></span>
+                  <span>{m}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto">
+              <div class="font-label text-[10px] text-tertiary bg-tertiary/10 border border-tertiary/20 p-3 mb-6">
+                STACK: {project.stack.join(' | ')}
+              </div>
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 font-headline text-xs tracking-widest uppercase text-on-background hover:text-tertiary link-ui"
+                >
+                  {isEs ? 'Ver Repositorio' : 'View Repository'}
+                  <span class="text-primary-container">
+                    <Icon name="arrow-up-right" class="w-4 h-4 icon-shift" />
+                  </span>
+                </a>
+              ) : (
+                <a
+                  href={localePath(lang, '/contact')}
+                  class="inline-flex items-center gap-2 font-headline text-xs tracking-widest uppercase text-on-surface-variant hover:text-tertiary link-ui"
+                >
+                  {isEs ? 'Solicitar Brief de Arquitectura' : 'Request Architecture Brief'}
+                  <span class="text-primary-container">
+                    <Icon name="arrow-right" class="w-4 h-4 icon-shift" />
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <section class="mt-20 bg-surface-container-low p-8 md:p-12 relative overflow-hidden border-l-8 border-tertiary">
+      <div class="relative z-10 md:flex items-center justify-between gap-12">
+        <div class="max-w-xl">
+          <h2 class="font-headline text-3xl uppercase tracking-tighter text-on-background mb-4">
+            {isEs ? 'Solicitar Blueprint Técnico' : 'Request Technical Blueprint'}
+          </h2>
+          <p class="font-body text-secondary mb-8">
+            {isEs
+              ? 'Documentación detallada, trayectoria verificada y esquemas arquitectónicos disponibles para revisión institucional.'
+              : 'Detailed documentation, verified trajectory, and architectural schematics available for institutional review.'}
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href={localePath(lang, '/cv')}
+              class="btn-tactile btn-glow-copper inline-block text-center px-8 py-3 bg-primary-container text-on-primary-container font-headline text-xs tracking-widest uppercase"
+            >
+              {isEs ? 'Ver_CV_Completo' : 'View_Full_CV'}
+            </a>
+            <a
+              href={localePath(lang, '/contact')}
+              class="btn-tactile inline-block text-center px-8 py-3 border border-outline text-on-background font-headline text-xs tracking-widest uppercase hover:bg-on-background hover:text-background"
+            >
+              {isEs ? 'Terminal_Directa' : 'Direct_Terminal'}
+            </a>
+          </div>
+        </div>
+        <div class="hidden md:block text-outline-variant/30 shrink-0">
+          <Icon name="architecture" class="w-28 h-28" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.project-filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+      if (!buttons.length || !cards.length) return;
+
+      const activeClasses = ['bg-surface-container-high', 'border-tertiary', 'text-tertiary'];
+      const idleClasses = ['text-on-surface-variant', 'hover:bg-surface-container-low', 'border-transparent'];
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-project-filter');
+          buttons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.classList.remove(...(isSelected ? idleClasses : activeClasses));
+            b.classList.add(...(isSelected ? activeClasses : idleClasses));
+          });
+          cards.forEach((card) => {
+            const cats = (card.getAttribute('data-project-categories') || '').split(',');
+            const show = filter === 'all' || cats.includes(filter);
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

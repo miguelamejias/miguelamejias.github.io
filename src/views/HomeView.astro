@@ -1,0 +1,415 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlueprintVisuals from '../components/BlueprintVisuals.astro';
+import Icon from '../components/Icon.astro';
+import { PROJECTS } from '../data/projects';
+import {
+  COORDINATES,
+  formatDate,
+  localePath,
+  stripLocaleFromBlogId,
+  type Locale,
+} from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+const latestPosts = (await getCollection('blog', ({ data }) => data.lang === lang))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const isEs = lang === 'es';
+const copy = {
+  metaTitle: isEs
+    ? 'Miguel Ángel Mejía — Arquitecto de Estrategia'
+    : 'Miguel Ángel Mejía — Strategy Architect',
+  metaDescription: isEs
+    ? 'Traduzco la complejidad técnica en decisiones claras de negocio. Estrategia en hardware, IA, software y gobernanza ISO/IEC 29110.'
+    : 'I translate technical complexity into clear business decisions. Strategy across hardware, AI, software delivery, and ISO/IEC 29110 governance.',
+  heroTag: isEs
+    ? `// SISTEMA_ORIGEN_INICIALIZADO // ${COORDINATES}`
+    : `// SYSTEM_ORIGIN_INITIALIZED // ${COORDINATES}`,
+  heroSub: isEs
+    ? 'Traduzco la complejidad técnica en decisiones claras de negocio. Forjando estrategia de alto impacto en la intersección del hierro y el fuego digital.'
+    : 'I translate technical complexity into clear business decisions. Forging high-stakes strategy at the intersection of iron and digital fire.',
+  ctaPrimary: isEs ? 'CONECTAR AHORA' : 'ESTABLISH CONNECTION',
+  ctaSecondary: isEs ? 'VER CASOS REALES' : 'VIEW CASE ARCHIVE',
+  gapTag: isEs ? 'SECCIÓN_01 // EL_DIAGNÓSTICO' : 'SECTION_01 // THE_DIAGNOSIS',
+  gapBody: isEs
+    ? 'La mayoría de los fracasos técnicos no nacen de mal código, sino de malas decisiones. Cuando la dirección no habla "Hardware" e ingeniería no habla "EBITDA", el capital se evapora.'
+    : 'Most technical failures are not caused by bad code; they are caused by bad decisions. When leadership does not speak "Hardware" and engineering does not speak "EBITDA", capital evaporates.',
+  gapBullets: isEs
+    ? [
+        'Pérdida de impulso estratégico por deuda técnica y alcance ambiguo.',
+        'Integración fragmentada de IA sin integridad arquitectónica ni retorno claro.',
+        'Sobrecostos en prototipos de hardware y certificaciones mal planificadas.',
+      ]
+    : [
+        'Loss of strategic momentum from ambiguous scope and legacy debt.',
+        'Fragmented AI initiatives with no architectural integrity or ROI.',
+        'Uncontrolled R&D spending on non-viable hardware prototypes and certifications.',
+      ],
+  services: [
+    {
+      id: 'SERVICE_MODE_01',
+      icon: 'cpu' as const,
+      title: isEs ? 'DIAGNÓSTICO TÉCNICO' : 'TECHNICAL DIAGNOSIS',
+      body: isEs
+        ? 'Auditoría estructural de tu operación, hardware y software. Identifico cuellos de botella y riesgos costosos antes de escalar.'
+        : 'A structural audit of your hardware, software, and delivery stack. I identify costly bottlenecks before they compound.',
+      code: 'AUDIT_PROTOCOL_V4',
+    },
+    {
+      id: 'SERVICE_MODE_02',
+      icon: 'layers' as const,
+      title: isEs ? 'HARDWARE + IA' : 'HARDWARE + AI',
+      body: isEs
+        ? 'El puente entre el silicio y la inteligencia aplicada. Estrategia para empresas en la frontera físico-digital (IoT, energía solar, edge).'
+        : 'Engineering the bridge between silicon and applied intelligence for teams building at the physical/digital frontier.',
+      code: 'INTEGRATION_STACK_X',
+    },
+    {
+      id: 'SERVICE_MODE_03',
+      icon: 'document' as const,
+      title: isEs ? 'ESTRATEGIA DOCUMENTAL' : 'DOCUMENT STRATEGY',
+      body: isEs
+        ? 'Transformo el caos en planos ejecutables: alcance trazable, estándares ISO/IEC 29110 y roadmaps que alinean a directivos e ingeniería.'
+        : 'Turning ambiguity into executable blueprints: traceable scope, ISO/IEC 29110 standards, and roadmaps that align teams.',
+      code: 'STRAT_DOC_ISO',
+    },
+  ],
+  deploymentsTag: isEs ? 'DESPLIEGUES_VERIFICADOS' : 'VERIFIED_DEPLOYMENTS',
+  viewArchive: isEs ? 'VER_ARCHIVO_COMPLETO' : 'VIEW_FULL_ARCHIVE',
+  blogTag: isEs ? 'PENSAMIENTO_ESTRATÉGICO' : 'STRATEGIC_INSIGHTS',
+  readAll: isEs ? 'VER_TODOS_LOS_ARTÍCULOS' : 'VIEW_ALL_ARTICLES',
+  finalTag: 'TERMINAL_PROMPT // FINAL_COMMAND',
+  finalCta: isEs ? 'CONECTAR_AHORA' : 'ESTABLISH_CONNECTION',
+};
+---
+
+<BaseLayout
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  lang={lang}
+  activeKey="home"
+  canonicalPath={localePath(lang, '/')}
+  alternateEnPath="/"
+  alternateEsPath="/es/"
+>
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-0 blueprint-grid pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Hero -->
+    <section class="relative px-6 md:px-12 lg:px-20 py-16 lg:py-24 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <span class="font-label text-tertiary text-xs tracking-[0.2em] mb-5 block uppercase">
+          {copy.heroTag}
+        </span>
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-tighter uppercase mb-8">
+          {isEs ? (
+            <>
+              NO ES UN PROBLEMA DE <span class="text-primary-container">TECNOLOGÍA</span>.
+              <br />
+              ES UN PROBLEMA DE <span class="text-primary-container">DECISIÓN</span>.
+            </>
+          ) : (
+            <>
+              NOT A <span class="text-primary-container">TECHNOLOGY</span> PROBLEM.
+              <br />
+              A <span class="text-primary-container">DECISION</span> PROBLEM.
+            </>
+          )}
+        </h1>
+        <p class="font-body text-lg lg:text-xl text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+          {copy.heroSub}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+          <a
+            href={localePath(lang, '/contact')}
+            class="btn-tactile btn-glow-copper inline-flex items-center justify-center gap-3 bg-primary-container text-on-primary-container font-headline px-8 py-4 text-xs sm:text-sm uppercase tracking-widest"
+          >
+            {copy.ctaPrimary}
+            <Icon name="arrow-right" class="w-4 h-4" />
+          </a>
+          <a
+            href={localePath(lang, '/projects')}
+            class="btn-tactile inline-flex items-center justify-center border border-outline/40 px-8 py-4 text-xs sm:text-sm uppercase tracking-widest font-headline text-on-surface hover:border-tertiary hover:text-tertiary"
+          >
+            {copy.ctaSecondary}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="border border-outline-variant/40 bg-surface-container-lowest aspect-square max-w-md mx-auto lg:ml-auto lg:mr-0">
+          <BlueprintVisuals variant="hero-system" lang={lang} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: The Misalignment Gap -->
+    <section class="relative bg-surface-container-low py-24 lg:py-28 px-6 md:px-12 lg:px-20 border-y border-outline-variant/20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-center gap-4 mb-12">
+          <div class="h-px w-16 bg-primary-container"></div>
+          <span class="font-label text-primary-container text-xs tracking-widest uppercase">
+            {copy.gapTag}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl mb-6 leading-tight uppercase tracking-tighter">
+              {isEs ? (
+                <>
+                  LA BRECHA DE <span class="text-tertiary">DESALINEACIÓN</span>
+                </>
+              ) : (
+                <>
+                  THE MISALIGNMENT <span class="text-tertiary">GAP</span>
+                </>
+              )}
+            </h2>
+            <p class="text-on-surface-variant text-base lg:text-lg leading-relaxed mb-8">
+              {copy.gapBody}
+            </p>
+            <ul class="space-y-4">
+              {copy.gapBullets.map((item, idx) => (
+                <li class="flex items-start gap-4">
+                  <span class="text-primary-container mt-0.5 shrink-0">
+                    <Icon name={idx === 0 ? 'warning' : idx === 1 ? 'error' : 'money'} class="w-5 h-5" />
+                  </span>
+                  <span class="font-body text-on-surface">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="border border-outline-variant/40 bg-surface-container-lowest">
+            <BlueprintVisuals variant="gap-diagram" lang={lang} class="w-full h-auto" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: The Strategic Translator -->
+    <section class="relative py-24 lg:py-28 px-6 md:px-12 lg:px-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px w-16 bg-tertiary"></div>
+          <span class="font-label text-tertiary text-xs tracking-widest uppercase">
+            {isEs ? 'SECCIÓN_02 // LA_SOLUCIÓN' : 'SECTION_02 // THE_SOLUTION'}
+          </span>
+        </div>
+        <h2 class="font-headline text-3xl sm:text-5xl lg:text-6xl mb-16 uppercase tracking-tighter">
+          {isEs ? (
+            <>
+              EL TRADUCTOR <br />
+              <span class="text-primary-container">ESTRATÉGICO</span>
+            </>
+          ) : (
+            <>
+              THE STRATEGIC <br />
+              <span class="text-primary-container">TRANSLATOR</span>
+            </>
+          )}
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {copy.services.map((service, idx) => (
+            <div
+              class={`card-ui card-hover-surface bg-surface-container-high p-8 lg:p-10 border border-outline-variant/25 flex flex-col ${
+                idx === 1 ? 'md:translate-y-6' : ''
+              }`}
+            >
+              <div class="font-label text-[10px] text-tertiary mb-6 tracking-widest">{service.id}</div>
+              <span class="text-primary mb-6 inline-block">
+                <Icon name={service.icon} class="w-9 h-9" />
+              </span>
+              <h3 class="font-headline text-xl mb-4 uppercase tracking-tight">{service.title}</h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed mb-8">{service.body}</p>
+              <div class="mt-auto pt-4 border-t border-outline-variant/20 flex justify-between items-center">
+                <span class="font-label text-[10px] text-outline">{service.code}</span>
+                <span class="text-tertiary">
+                  <Icon name="arrow-right" class="w-4 h-4" />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Real Featured Deployments -->
+    <section class="relative py-24 lg:py-28 px-6 md:px-12 lg:px-20 bg-surface-container-lowest border-y border-outline-variant/20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-14">
+          <div>
+            <span class="font-label text-tertiary text-xs block mb-3 uppercase tracking-widest">
+              {copy.deploymentsTag}
+            </span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tighter">
+              {isEs ? (
+                <>
+                  ARQUITECTURA DE <br />
+                  <span class="text-primary">HIERRO Y FUEGO</span>
+                </>
+              ) : (
+                <>
+                  ARCHITECTURE OF <br />
+                  <span class="text-primary">IRON AND FIRE</span>
+                </>
+              )}
+            </h2>
+          </div>
+          <a
+            href={localePath(lang, '/projects')}
+            class="group inline-flex items-center gap-2 font-headline text-xs tracking-widest uppercase text-on-surface hover:text-tertiary link-ui"
+          >
+            {copy.viewArchive}
+            <Icon name="arrow-right" class="w-4 h-4 icon-shift" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {featuredProjects.map((project) => (
+            <article class="card-ui card-hover-accent bg-surface-container-low border border-outline-variant/25 flex flex-col">
+              <div class="aspect-video border-b border-outline-variant/20 relative overflow-hidden">
+                <div class="absolute top-3 right-3 z-10 font-label text-[10px] text-tertiary bg-background/90 border border-outline-variant/40 px-2 py-1">
+                  {project.refId}
+                </div>
+                <BlueprintVisuals variant={project.schematic} lang={lang} class="w-full h-full" />
+              </div>
+              <div class="p-8 flex flex-col flex-grow">
+                <div class="flex justify-between items-start gap-4 mb-3">
+                  <span class="font-label text-[10px] text-primary-container uppercase tracking-widest">
+                    {project.domain[lang]}
+                  </span>
+                  <span class="font-label text-[10px] text-tertiary shrink-0">{project.year}</span>
+                </div>
+                <h3 class="font-headline text-2xl uppercase tracking-tight mb-4">
+                  {project.title[lang]}
+                </h3>
+                <p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                  {project.summary[lang]}
+                </p>
+                <ul class="space-y-1.5 mb-6 font-label text-[11px] text-on-surface">
+                  {project.metrics[lang].map((m) => (
+                    <li class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 bg-tertiary shrink-0"></span>
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-auto flex flex-wrap gap-2 pt-4 border-t border-outline-variant/20">
+                  {project.tags.map((tag) => (
+                    <span class="font-label text-[10px] border border-outline/30 px-2 py-1 uppercase text-secondary">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Latest Strategic Thinking -->
+    <section class="relative py-24 lg:py-28 px-6 md:px-12 lg:px-20 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-14">
+          <div>
+            <span class="font-label text-tertiary text-xs block mb-3 uppercase tracking-widest">
+              {copy.blogTag}
+            </span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tighter">
+              {isEs ? 'ÚLTIMOS ANÁLISIS' : 'LATEST INSIGHTS'}
+            </h2>
+          </div>
+          <a
+            href={localePath(lang, '/blog')}
+            class="group inline-flex items-center gap-2 font-headline text-xs tracking-widest uppercase text-on-surface hover:text-tertiary link-ui"
+          >
+            {copy.readAll}
+            <Icon name="arrow-right" class="w-4 h-4 icon-shift" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {latestPosts.map((post) => {
+            const slug = stripLocaleFromBlogId(post.id);
+            const postHref = localePath(lang, `/blog/${slug}`);
+            return (
+              <article class="card-ui card-hover-accent bg-background border border-outline-variant/25 flex flex-col group">
+                <a href={postHref} class="block aspect-video border-b border-outline-variant/20">
+                  <BlueprintVisuals variant={post.data.cover_svg} lang={lang} class="w-full h-full" />
+                </a>
+                <div class="p-6 flex flex-col flex-grow">
+                  <div class="flex justify-between items-center font-label text-[10px] mb-3">
+                    <span class="text-tertiary uppercase">{post.data.category}</span>
+                    <span class="text-outline">{formatDate(post.data.date, lang)}</span>
+                  </div>
+                  <h3 class="font-headline text-lg uppercase tracking-tight leading-snug mb-3">
+                    <a href={postHref} class="hover:text-primary link-ui">
+                      {post.data.title}
+                    </a>
+                  </h3>
+                  <p class="text-sm text-secondary line-clamp-3 mb-5">{post.data.description}</p>
+                  <div class="mt-auto pt-3 border-t border-outline-variant/20 flex justify-between items-center">
+                    <span class="font-label text-[10px] text-outline/70">REF_ID: {post.data.ref_id}</span>
+                    <a
+                      href={postHref}
+                      class="text-primary-container group-hover:text-tertiary link-ui"
+                      aria-label={post.data.title}
+                    >
+                      <Icon name="arrow-up-right" class="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Final CTA -->
+    <section class="relative py-24 lg:py-32 px-6 text-center bg-background">
+      <div class="max-w-4xl mx-auto">
+        <span class="font-label text-tertiary text-xs tracking-widest block mb-6 uppercase">
+          {copy.finalTag}
+        </span>
+        <h2 class="font-headline text-4xl sm:text-5xl lg:text-7xl mb-10 leading-tight uppercase tracking-tighter">
+          {isEs ? (
+            <>
+              ¿LISTO PARA <br />
+              <span class="text-primary-container">REPROGRAMAR</span> TU ESTRATEGIA?
+            </>
+          ) : (
+            <>
+              READY TO <br />
+              <span class="text-primary-container">REWIRE</span> YOUR STRATEGY?
+            </>
+          )}
+        </h2>
+        <a
+          href={localePath(lang, '/contact')}
+          class="btn-tactile btn-glow-copper inline-flex items-center gap-3 bg-primary-container text-on-primary-container font-headline px-10 py-5 text-sm uppercase tracking-widest"
+        >
+          {copy.finalCta}
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
+        <div class="mt-16 flex justify-center items-center gap-4 text-outline/50">
+          <div class="h-px w-12 bg-outline/30"></div>
+          <span class="font-label text-[10px]">AWAITING_INPUT</span>
+          <div class="h-px w-12 bg-outline/30"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,242 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlueprintVisuals from '../components/BlueprintVisuals.astro';
+import Icon from '../components/Icon.astro';
+import {
+  COORDINATES,
+  LINKEDIN_URL,
+  SITE_URL,
+  estimateReadingTime,
+  formatDate,
+  localePath,
+  stripLocaleFromBlogId,
+  type Locale,
+} from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const allPosts = (await getCollection('blog', ({ data }) => data.lang === lang)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const featuredPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
+const gridPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+const rssUrl = `${SITE_URL}/rss.xml`;
+---
+
+<BaseLayout
+  title={
+    isEs
+      ? 'Pensamiento Estratégico y Criterio Técnico | Miguel Ángel Mejía'
+      : 'Strategic Thinking & Technical Insights | Miguel Ángel Mejía'
+  }
+  description={
+    isEs
+      ? 'Ensayos técnicos y estratégicos sobre hardware, inteligencia artificial, arquitectura de decisiones y gobernanza de proyectos.'
+      : 'Technical and strategic essays on hardware, artificial intelligence, decision architecture, and project governance.'
+  }
+  lang={lang}
+  activeKey="blog"
+  canonicalPath={localePath(lang, '/blog')}
+  alternateEnPath="/blog"
+  alternateEsPath="/es/blog"
+>
+  <div class="pt-12 pb-20 px-6 md:px-8 max-w-7xl mx-auto blueprint-dots min-h-screen">
+    <!-- Hero -->
+    <header class="mb-16">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="font-label text-tertiary text-xs tracking-widest uppercase">
+          SERIAL_NO: INTEL_2026 // {COORDINATES}
+        </span>
+        <div class="h-px flex-grow bg-outline-variant/30"></div>
+      </div>
+      <h1 class="font-headline text-4xl sm:text-6xl md:text-7xl uppercase tracking-tighter leading-none text-on-background mb-6">
+        {isEs ? (
+          <>
+            Pensamiento Estratégico y{' '}
+            <span class="text-primary-container">Criterio Técnico</span>
+          </>
+        ) : (
+          <>
+            Strategic Thinking &amp;{' '}
+            <span class="text-primary-container">Technical Insights</span>
+          </>
+        )}
+      </h1>
+      <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-3xl leading-relaxed">
+        {isEs
+          ? 'Un manifiesto técnico en la intersección de la gerencia de ingeniería, la evolución del hardware y la estrategia industrial.'
+          : 'A technical manifesto on the intersection of engineering management, hardware evolution, and industrial strategy.'}
+      </p>
+    </header>
+
+    <!-- Featured Article -->
+    {featuredPost && (
+      <section class="mb-16 grid grid-cols-1 md:grid-cols-12 border border-outline-variant/30 bg-surface-container-low">
+        <a
+          href={localePath(lang, `/blog/${stripLocaleFromBlogId(featuredPost.id)}`)}
+          class="md:col-span-7 aspect-video md:aspect-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-outline-variant/25 block"
+        >
+          <BlueprintVisuals variant={featuredPost.data.cover_svg} lang={lang} class="w-full h-full" />
+          <div class="absolute top-4 left-4 bg-primary-container px-3 py-1 font-label text-[10px] text-on-primary-container tracking-widest">
+            {isEs ? 'DESTACADO' : 'LATEST_RELEASE'}
+          </div>
+        </a>
+        <div class="md:col-span-5 p-8 lg:p-10 flex flex-col justify-center">
+          <div class="font-label text-tertiary text-[10px] mb-4 uppercase tracking-[0.2em]">
+            {formatDate(featuredPost.data.date, lang)} // {featuredPost.data.category} //{' '}
+            {estimateReadingTime(featuredPost.body)} MIN
+          </div>
+          <h2 class="font-headline text-2xl lg:text-3xl uppercase tracking-tighter mb-5 leading-tight">
+            <a
+              href={localePath(lang, `/blog/${stripLocaleFromBlogId(featuredPost.id)}`)}
+              class="hover:text-primary link-ui"
+            >
+              {featuredPost.data.title}
+            </a>
+          </h2>
+          <p class="font-body text-on-surface-variant mb-8 leading-relaxed">
+            {featuredPost.data.description}
+          </p>
+          <a
+            href={localePath(lang, `/blog/${stripLocaleFromBlogId(featuredPost.id)}`)}
+            class="group inline-flex items-center gap-3 font-headline text-xs sm:text-sm tracking-widest uppercase text-primary-container hover:text-tertiary link-ui"
+          >
+            {isEs ? 'LEER_MANIFIESTO_COMPLETO' : 'READ_FULL_MANIFESTO'}
+            <Icon name="arrow-right" class="w-4 h-4 icon-shift" />
+          </a>
+        </div>
+      </section>
+    )}
+
+    <!-- Articles Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+      {gridPosts.map((post) => {
+        const href = localePath(lang, `/blog/${stripLocaleFromBlogId(post.id)}`);
+        return (
+          <article class="card-ui card-hover-accent flex flex-col bg-surface-container-lowest border border-outline-variant/25 group">
+            <a href={href} class="aspect-video overflow-hidden block border-b border-outline-variant/20">
+              <BlueprintVisuals variant={post.data.cover_svg} lang={lang} class="w-full h-full" />
+            </a>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-center mb-4 font-label text-[10px]">
+                <span class="text-tertiary uppercase">{post.data.category}</span>
+                <span class="text-outline">
+                  {formatDate(post.data.date, lang)} · {estimateReadingTime(post.body)}M
+                </span>
+              </div>
+              <h3 class="font-headline text-xl uppercase tracking-tighter mb-3 leading-snug">
+                <a href={href} class="hover:text-primary link-ui">
+                  {post.data.title}
+                </a>
+              </h3>
+              <p class="font-body text-sm text-secondary mb-6 line-clamp-3 leading-relaxed">
+                {post.data.description}
+              </p>
+              <div class="mt-auto pt-4 border-t border-outline-variant/20 flex justify-between items-center">
+                <span class="font-label text-[10px] text-outline/70">REF_ID: {post.data.ref_id}</span>
+                <a
+                  href={href}
+                  class="text-primary-container group-hover:text-tertiary link-ui"
+                  aria-label={post.data.title}
+                >
+                  <Icon name="arrow-up-right" class="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    <!-- Syndication & LinkedIn (replaces fake newsletter form) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 border border-outline-variant/30 bg-surface-container-low">
+      <div class="p-10 md:p-14 border-b md:border-b-0 md:border-r border-outline-variant/25 flex flex-col justify-center">
+        <div class="flex items-center gap-3 text-tertiary mb-4">
+          <Icon name="rss" class="w-6 h-6" />
+          <span class="font-label text-xs tracking-widest uppercase">RSS_SYNDICATION // LIVE</span>
+        </div>
+        <h2 class="font-headline text-3xl uppercase tracking-tighter mb-4">
+          {isEs ? 'Suscríbete vía RSS' : 'Subscribe via RSS'}
+        </h2>
+        <p class="font-body text-on-surface-variant mb-8 leading-relaxed">
+          {isEs
+            ? 'Recibe cada ensayo técnico y análisis estratégico directamente en tu lector RSS. Sin rastreadores, sin correo basura.'
+            : 'Receive every technical essay and strategic breakdown directly in your RSS reader. Zero trackers, zero inbox clutter.'}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="/rss.xml"
+            class="btn-tactile btn-glow-copper inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary-container font-headline text-xs tracking-widest uppercase px-6 py-3.5"
+          >
+            <Icon name="rss" class="w-4 h-4" />
+            {isEs ? 'ABRIR_FEED_RSS' : 'OPEN_RSS_FEED'}
+          </a>
+          <button
+            type="button"
+            data-copy-rss={rssUrl}
+            class="btn-tactile inline-flex items-center justify-center gap-2 border border-outline/50 text-on-surface font-label text-xs tracking-widest uppercase px-5 py-3.5 hover:border-tertiary hover:text-tertiary"
+          >
+            <Icon name="copy" class="w-4 h-4" />
+            <span class="copy-rss-label">{isEs ? 'COPIAR_URL' : 'COPY_URL'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-10 md:p-14 flex flex-col justify-center items-center text-center">
+        <div class="mb-6 text-primary-container">
+          <Icon name="hub" class="w-12 h-12" />
+        </div>
+        <h3 class="font-headline text-2xl md:text-3xl uppercase tracking-tighter mb-4">
+          {isEs ? 'Inteligencia en Tiempo Real' : 'Real-Time Intel'}
+        </h3>
+        <p class="font-body text-on-surface-variant mb-8 max-w-sm leading-relaxed">
+          {isEs
+            ? 'Para análisis tácticos semanales y conversaciones activas sobre estrategia tecnológica, encuéntrame en LinkedIn.'
+            : 'For weekly tactical insights and active conversations on technology strategy, follow the primary node on LinkedIn.'}
+        </p>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-tactile inline-flex items-center gap-3 font-headline text-xs tracking-widest px-7 py-3.5 border border-outline text-on-surface hover:border-tertiary hover:text-tertiary uppercase"
+        >
+          {isEs ? 'SEGUIR_EN_LINKEDIN' : 'FOLLOW_ON_LINKEDIN'}
+          <Icon name="arrow-up-right" class="w-4 h-4" />
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const btn = document.querySelector('[data-copy-rss]');
+      if (!btn) return;
+      const label = btn.querySelector('.copy-rss-label');
+      const original = label ? label.textContent : '';
+      const isEs = document.documentElement.lang === 'es';
+
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-copy-rss');
+        if (!url || !label) return;
+        try {
+          await navigator.clipboard.writeText(url);
+          label.textContent = isEs ? 'COPIADO' : 'COPIED';
+          btn.classList.add('border-tertiary', 'text-tertiary');
+          setTimeout(() => {
+            label.textContent = original;
+            btn.classList.remove('border-tertiary', 'text-tertiary');
+          }, 1800);
+        } catch {
+          label.textContent = '/rss.xml';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "@fontsource/archivo-black/400.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/800.css";
+@import "@fontsource/fira-code/400.css";
+@import "@fontsource/fira-code/500.css";
+
+@theme {
+  --color-background: #131313;
+  --color-surface: #131313;
+  --color-surface-dim: #131313;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container: #201f1f;
+  --color-surface-container-high: #2a2a2a;
+  --color-surface-container-highest: #353534;
+  --color-surface-variant: #353534;
+  --color-surface-bright: #393939;
+
+  --color-primary: #ffb59c;
+  --color-primary-container: #b7410e;
+  --color-primary-fixed: #ffdbcf;
+  --color-primary-fixed-dim: #ffb59c;
+  --color-on-primary: #5c1a00;
+  --color-on-primary-container: #ffe2d9;
+  --color-on-primary-fixed: #380c00;
+
+  --color-tertiary: #b0d500;
+  --color-tertiary-fixed: #caf300;
+  --color-tertiary-fixed-dim: #b0d500;
+  --color-tertiary-container: #5c7000;
+  --color-on-tertiary: #2a3400;
+  --color-on-tertiary-container: #cff900;
+
+  --color-secondary: #ccc5be;
+  --color-secondary-fixed-dim: #ccc5be;
+  --color-secondary-container: #4a4640;
+  --color-on-secondary-container: #bbb4ac;
+
+  --color-on-background: #e5e2e1;
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #e0c0b5;
+  --color-outline: #a78a81;
+  --color-outline-variant: #58423a;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+
+  --font-headline: "Archivo Black", sans-serif;
+  --font-display: "Archivo Black", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Fira Code", monospace;
+
+  --radius-none: 0px;
+}
+
+:root {
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  background-color: #131313;
+  color: #e5e2e1;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background-color: #131313;
+  color: #e5e2e1;
+  overflow-x: hidden;
+}
+
+/* Blueprint backgrounds */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(183, 65, 14, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 65, 14, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-dots {
+  background-image: radial-gradient(rgba(183, 65, 14, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Tactile controls (emil-design-eng) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out-ui),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+.link-ui {
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.card-ui {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-glow-copper:hover {
+    box-shadow: 0 0 18px rgba(176, 213, 0, 0.38);
+  }
+  .card-hover-accent:hover {
+    border-color: rgba(176, 213, 0, 0.45);
+  }
+  .card-hover-surface:hover {
+    background-color: #2a2a2a;
+  }
+  .group:hover .icon-shift {
+    transform: translateX(4px);
+  }
+}
+
+.icon-shift {
+  transition: transform 160ms var(--ease-out-ui);
+}
+
+.drawer-panel {
+  transition: opacity 180ms var(--ease-out-ui), transform 180ms var(--ease-out-ui);
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-tactile,
+  .icon-shift,
+  .drawer-panel {
+    transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+  .btn-tactile:active {
+    transform: none;
+  }
+  .group:hover .icon-shift {
+    transform: none;
+  }
+  .svg-pulse {
+    animation: none !important;
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #b0d500;
+  outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #b0d500;
+  box-shadow: none;
+}
+
+/* Markdown article styling ("The Master Blueprint") */
+.prose-blueprint h1,
+.prose-blueprint h2,
+.prose-blueprint h3 {
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #e5e2e1;
+  line-height: 1.15;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-blueprint h1 {
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  color: #ffb59c;
+}
+
+.prose-blueprint h2 {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  border-bottom: 1px solid rgba(88, 66, 58, 0.45);
+  padding-bottom: 0.5rem;
+}
+
+.prose-blueprint h3 {
+  font-size: 1.25rem;
+  color: #e0c0b5;
+}
+
+.prose-blueprint p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #ccc5be;
+  margin-bottom: 1.4rem;
+}
+
+.prose-blueprint strong {
+  color: #e5e2e1;
+  font-weight: 800;
+}
+
+.prose-blueprint a {
+  color: #b0d500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(176, 213, 0, 0.35);
+  transition: text-decoration-color 160ms ease;
+}
+
+.prose-blueprint a:hover {
+  text-decoration-color: #b0d500;
+}
+
+.prose-blueprint blockquote {
+  border-left: 4px solid #b7410e;
+  background-color: #1c1b1b;
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+}
+
+.prose-blueprint blockquote p {
+  margin-bottom: 0;
+  color: #e5e2e1;
+}
+
+.prose-blueprint pre {
+  background-color: #0e0e0e !important;
+  border: 1px solid rgba(88, 66, 58, 0.5);
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+  overflow-x: auto;
+  font-family: "Fira Code", monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose-blueprint :not(pre) > code {
+  font-family: "Fira Code", monospace;
+  font-size: 0.875em;
+  background-color: #2a2a2a;
+  color: #caf300;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid rgba(88, 66, 58, 0.4);
+}
+
+.prose-blueprint ul,
+.prose-blueprint ol {
+  margin: 1.25rem 0 1.5rem;
+  padding-left: 1.75rem;
+  color: #ccc5be;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-blueprint ul {
+  list-style-type: square;
+}
+
+.prose-blueprint ul li::marker {
+  color: #b7410e;
+}
+
+.prose-blueprint ol {
+  list-style-type: decimal-leading-zero;
+}
+
+.prose-blueprint ol li::marker {
+  color: #b0d500;
+  font-family: "Fira Code", monospace;
+  font-size: 0.85em;
+}
+
+.prose-blueprint li {
+  margin-bottom: 0.5rem;
+}
+
+.prose-blueprint hr {
+  border: 0;
+  border-top: 1px solid rgba(88, 66, 58, 0.4);
+  margin: 2.5rem 0;
+}
+
+.prose-blueprint .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1rem 0;
+}
+
+.prose-blueprint img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(88, 66, 58, 0.4);
+  margin: 2rem 0;
+}

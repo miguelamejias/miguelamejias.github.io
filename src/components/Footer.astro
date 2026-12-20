@@ -1,0 +1,74 @@
+---
+import {
+  CONTACT_EMAIL,
+  COORDINATES,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  localePath,
+  type Locale,
+} from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer
+  class="w-full py-12 px-6 md:px-8 border-t border-primary-container/15 bg-background"
+  role="contentinfo"
+>
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex flex-col items-center md:items-start">
+      <a
+        href={localePath(lang, '/')}
+        class="font-headline text-lg text-on-surface mb-2 hover:text-primary-container link-ui"
+      >
+        STRATEGY_ARCHITECT
+      </a>
+      <div class="font-label text-[10px] uppercase tracking-widest text-on-surface/50 text-center md:text-left">
+        © {year} MIGUEL ÁNGEL MEJÍA.{' '}
+        {lang === 'es' ? 'TODOS LOS DERECHOS RESERVADOS.' : 'ALL RIGHTS RESERVED.'} // {COORDINATES}
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+      <a
+        href={LINKEDIN_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-label text-[10px] uppercase tracking-widest text-on-surface/60 hover:text-tertiary link-ui"
+      >
+        LINKEDIN
+      </a>
+      <a
+        href={GITHUB_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-label text-[10px] uppercase tracking-widest text-on-surface/60 hover:text-tertiary link-ui"
+      >
+        GITHUB
+      </a>
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        class="font-label text-[10px] uppercase tracking-widest text-on-surface/60 hover:text-tertiary link-ui"
+      >
+        EMAIL
+      </a>
+      <a
+        href="/rss.xml"
+        class="font-label text-[10px] uppercase tracking-widest text-on-surface/60 hover:text-tertiary link-ui"
+      >
+        RSS
+      </a>
+      <a
+        href={localePath(lang, '/contact')}
+        class="font-label text-[10px] uppercase tracking-widest text-on-surface/60 hover:text-tertiary link-ui"
+      >
+        TERMINAL
+      </a>
+    </div>
+  </div>
+</footer>
