@@ -1,35 +1,27 @@
 ---
 name: master-blueprint
-description: Design system, static HTML/Tailwind architecture, shared components, and CSR Markdown blog rules for Miguel Ángel Mejía's portfolio (miguelamejias.github.io). Use whenever creating or modifying HTML pages, UI components, CV/project data, or blog articles in this repository.
+description: Architecture, Astro 5 SSG + Tailwind v4 + i18n conventions, bespoke SVG blueprint system, and Content Collections blog rules for Miguel Ángel Mejía's portfolio (miguelamejias.github.io). Use whenever creating or modifying pages, components, CV/project data, or blog articles in this repository.
 ---
 
-# The Master Blueprint — Portfolio Architecture & Design Skill
+# The Master Blueprint — Astro Portfolio Skill
 
-When working on `miguelamejias.github.io`, always follow these architectural and visual rules:
+When working on `miguelamejias.github.io`, always follow these rules and consult `conductor/index.md` first:
 
-## 1. Brand & Content Source of Truth
-- **Brand Positioning & Voice**: Read `BRAND_GUIDELINES.md`. Core message: *"Not a technology problem. A decision problem."* Tone is strategic, direct, analytical, and authoritative.
-- **Career, Skills & Education Data**: Read `CV.md`. Never use placeholder degrees, dates, or certifications; always reflect Miguel Ángel Mejía Sánchez's real trajectory (GeckoCorp Inc, ENERTEC Latinoamérica, SASOFTCO, Unillanos Electronic Engineering, Misión TIC 2022, Google Certifications, SFPC™, LSSWBPC, EF SET B2).
+## 1. Sources of Truth
+- **SDD Hub**: `conductor/index.md`, `conductor/product.md`, `conductor/product-guidelines.md`, `conductor/tech-stack.md`, `conductor/workflow.md`.
+- **Brand Voice & Positioning**: `BRAND_GUIDELINES.md`. Core thesis: *"Not a technology problem. A decision problem."*
+- **Career & Credentials**: `CV.md`. Never fabricate roles, dates, degrees, or project metrics.
+- **Stitch Reference**: Google Stitch project `7762919891715156633` ("The Master Blueprint").
 
-## 2. Visual Identity ("The Master Blueprint")
-- **Colors**:
-  - Background / Surface: `#131313`
-  - Primary Accent (Copper): `#B7410E` (`primary-container`) / `#ffb59c` (`primary`)
-  - Secondary Technical Accent (Neon): `#B0D500` (`tertiary`) / `#D4FF00`
-  - Text: `#E5E2E1` (`on-background`) / `#e0c0b5` (`on-surface-variant`)
-- **Typography**:
-  - Headlines: `Archivo Black` (uppercase, `tracking-tighter`)
-  - Body: `Manrope`
-  - Technical labels/codes: `Fira Code` (uppercase, `tracking-widest`)
-- **Geometry**:
-  - `0px` border radius on all cards, buttons, and inputs.
-  - Every card or section must display a `Fira Code` technical reference tag (e.g., `REF_001`, `SYST_02 // SKILLS`).
+## 2. Visual Identity & Motion Craft
+- **Palette**: Background `#131313`, Surface containers `#0e0e0e`–`#353534`, Copper `#B7410E` (`primary-container`) / `#ffb59c` (`primary`), Neon `#B0D500` (`tertiary`) / `#caf300` (`tertiary-fixed`), Text `#E5E2E1` / `#e0c0b5`.
+- **Self-Hosted Fonts (`@fontsource`)**: `Archivo Black` (400), `Manrope` (400/600/800), `Fira Code` (400/500). Never load Google Fonts CDN or `Material Symbols`.
+- **Geometry**: `0px` border radius everywhere; every card/section displays a `Fira Code` identifier (`REF_001`, `SECTION_01 // ...`).
+- **Icons & Visuals**: Use `src/components/Icon.astro` (inline SVGs) and `src/components/BlueprintVisuals.astro` (custom technical schematics). Never link temporary external AIDA/stock URLs.
+- **Motion (`emil-design-eng`)**: Avoid `transition-all`. Use `cubic-bezier(0.23, 1, 0.32, 1)` under 200ms, `:active { transform: scale(0.97); }`, hover gated by `@media (hover: hover)`, and respect `prefers-reduced-motion`.
 
-## 3. Technical Architecture
-- **No Build Step**: Pure HTML5 + Tailwind CDN + Vanilla JS.
-- **Unified Header & Footer (`components.js`)**:
-  - Every HTML page must load `<script src="components.js" defer></script>`.
-  - `components.js` renders the desktop navigation, mobile hamburger menu, and footer.
-- **Blog System (`blog.html`, `post.html`, `posts/index.json`)**:
-  - Articles live in `posts/*.md` with YAML frontmatter and are indexed in `posts/index.json`.
-  - `post.html` renders Markdown via `Marked.js`, syntax highlighting via `Highlight.js`, and math formulas via `KaTeX`.
+## 3. Technical Architecture (Astro 5 SSG)
+- **Framework**: Astro 5 static output + Tailwind CSS v4 (`@tailwindcss/vite`).
+- **i18n Routing**: English at `/` and Spanish at `/es/` (`prefixDefaultLocale: false`). Equivalent route pairs share `hreflang` and navbar `EN / ES` anchor links.
+- **Blog (Content Collections)**: Linked bilingual Markdown files live in `src/content/blog/en/<slug>.md` and `src/content/blog/es/<slug>.md` with matching `translationKey`. Syntax highlighting uses Shiki (`one-dark-pro`); math uses `remark-math` + `rehype-katex` (CSS imported conditionally via `KatexStyles.astro`).
+- **Quality Gate**: Run `npm run check` and `npm run build` before committing. Never push automatically without user confirmation.
